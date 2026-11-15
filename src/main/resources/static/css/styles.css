@@ -90,14 +90,77 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Headings in Editorial Playfair Display */
+/* Headings in Editorial Playfair Display with Iron-Clad High Contrast */
 h1, h2, h3, h4, h5, h6,
 .font-serif, .display-1, .display-2, .display-3, .display-4,
 .navbar-brand, .hero-title, .brand-text {
   font-family: 'Playfair Display', Georgia, serif;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--text-main);
+  color: var(--text-main) !important;
+  opacity: 1 !important;
+}
+
+/* Ensure text-main helper class */
+.text-main {
+  color: var(--text-main) !important;
+  opacity: 1 !important;
+}
+
+/* Explicit high-contrast rules for Light Mode */
+body:not([data-theme="dark"]) .card,
+body:not([data-theme="dark"]) .bg-card,
+body:not([data-theme="dark"]) .bg-white {
+  background-color: #FFFFFF !important;
+  color: #0A0A0A !important;
+  border-color: #E5E0D8 !important;
+}
+
+body:not([data-theme="dark"]) h1,
+body:not([data-theme="dark"]) h2,
+body:not([data-theme="dark"]) h3,
+body:not([data-theme="dark"]) h4,
+body:not([data-theme="dark"]) h5,
+body:not([data-theme="dark"]) h6,
+body:not([data-theme="dark"]) .card h1,
+body:not([data-theme="dark"]) .card h2,
+body:not([data-theme="dark"]) .card h3,
+body:not([data-theme="dark"]) .card h4,
+body:not([data-theme="dark"]) .card h5,
+body:not([data-theme="dark"]) .card h6 {
+  color: #0A0A0A !important;
+  opacity: 1 !important;
+}
+
+/* Explicit high-contrast rules for Dark Mode */
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .card.bg-white,
+[data-theme="dark"] .card {
+  background-color: #181716 !important;
+  color: #F5F5F0 !important;
+  border-color: #2E2B27 !important;
+}
+
+[data-theme="dark"] .bg-light {
+  background-color: #242220 !important;
+  color: #F5F5F0 !important;
+  border-color: #383530 !important;
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6,
+[data-theme="dark"] .card h1,
+[data-theme="dark"] .card h2,
+[data-theme="dark"] .card h3,
+[data-theme="dark"] .card h4,
+[data-theme="dark"] .card h5,
+[data-theme="dark"] .card h6 {
+  color: #F5F5F0 !important;
+  opacity: 1 !important;
 }
 
 /* Uppercase Letter-Spaced Micro Labels */
