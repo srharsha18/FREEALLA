@@ -44,29 +44,42 @@
 
 ---
 
-## 4. Visual Identity & Design System
+## 4. Visual Identity & Design System (Apple IN E-Commerce Spec)
 
 * **Design Source of Truth**:
-  * Stitch Preview: [Stitch Preview 11283896874486101481](https://stitch.google.com/preview/11283896874486101481?node-id=4021ef69d9e4400ca285b94782ab542c)
-  * Local Design Assets: `/design/DESIGN.md`, `/design/code.html`, and `/design/screen.png`
-* **Color Palette**:
-  * **Canvas / Background**: Ivory `#FAFAF7`
-  * **Primary Brand**: Royal Burgundy `#8B1E2D`
-  * **Accent Color**: Champagne Gold `#C5A059`
-  * **Deep Contrast / Obsidian**: `#0A0A0A`
-  * **Hairline Borders**: `#E5E0D8`
+  * Skill: `design-system-apple-in` (Apple India Store E-Commerce Design System)
+  * Experience Character: Product-focused, clean, minimalist shopping experience with high-contrast typography, generous whitespace, and signature Apple pill components.
+* **Color Palette Tokens**:
+  * **Canvas / Background (`color-9`)**: `#F5F5F7` (Apple signature light grey canvas)
+  * **Surface Cards (`color-10` / `color-8`)**: Pure White `#FFFFFF` and Neutral Surface `#E8E8ED`
+  * **Text Primary (`color-1`)**: `#1D1D1F` (Deep Apple charcoal black)
+  * **Text Secondary (`color-4`)**: `#6E6E73` (Apple muted grey for captions and subheadings)
+  * **Primary Accent / CTA (`color-2`)**: `#0066CC` (Apple Blue)
+  * **Warm Accents (`color-5` / `color-3`)**: `#FF791B` (Vibrant Orange for seat selection & alerts), `#B64400` (Deep Amber)
+  * **Ice Accent (`color-7`)**: `#ADD8FF` (Surface tint & active chips)
+  * **Hairline Border (`color-6`)**: `#D2D2D7` (Apple 1px subtle divider border)
 * **Typography**:
-  * **Headings**: `'Playfair Display', serif`
-  * **Body Text**: `'Raleway', sans-serif`
-  * **Labels & Badges**: Uppercase with wide letter-spacing (`tracking-wider` / `letter-spacing: 0.05em;`)
-* **Design Philosophy & Geometry**:
-  * **0px border-radius everywhere** — sharp, architectural, luxury editorial aesthetic (no rounded pills or bubbly cards).
-  * Hairline luxury borders (`1px solid #E5E0D8`).
-  * Support for both **Light Mode** and **Dark Mode**.
+  * **Font Stack**: `-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif`
+  * **Weights**: 400 (Regular), 600 (Semibold), 700 (Bold)
+  * **Scale**:
+    * `text-sm`: `12px` (Labels, metadata, micro-copy)
+    * `text-base`: `14px - 16px` (Body text)
+    * `text-lg`: `17px` (Subheadings, bus numbers)
+    * `text-xl`: `21px` / `text-2xl`: `28px` (Section titles, route names)
+    * `text-3xl`: `44px` / `text-4xl`: `56px - 64px` (Hero main headlines)
+* **Shapes & Geometry**:
+  * **Pill Buttons (`radius-full`)**: `border-radius: 980px !important;` (Apple's signature smooth pill buttons)
+  * **Product Cards (`radius-sm`)**: `border-radius: 28px !important;` (Smooth rounded product cards)
+  * **Badges & Tags**: `border-radius: 980px !important;`
+  * **Search & Filter Containers (`radius-md`)**: `border-radius: 28px` to `36px`
+* **Elevation & Motion**:
+  * **Shadow**: `rgba(0, 0, 0, 0.08) 2px 4px 16px 0px`
+  * **Motion**: `all 0.3s cubic-bezier(0, 0, 0.5, 1)` with subtle `transform: scale(1.008)` on card hover.
 * **Seat Map Status Colors**:
-  * Available: Green (`#10B981` / Emerald)
-  * Selected: Orange / Coral (`#F97316` / `#FF5A5F`)
-  * Booked: Clean Slate Grey (`#94A3B8` / `#6B7280`)
+  * Available: `#E8E8ED` with `#0066CC` border (or `#10B981` Emerald)
+  * Selected: `#0066CC` (Apple Blue) or `#FF791B` (Apple Orange) with white text
+  * Booked: `#D2D2D7` with `#6E6E73` icon
+  * Geometry: `border-radius: 12px;`
 
 ---
 

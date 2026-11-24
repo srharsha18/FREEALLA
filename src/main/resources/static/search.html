@@ -18,26 +18,24 @@
 <body>
 
     <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg sticky-top bg-white border-bottom shadow-sm py-2">
+    <nav class="navbar navbar-expand-lg sticky-top py-2">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2 fw-extrabold" href="/">
-                <span class="d-inline-flex justify-content-center align-items-center brand-gradient-orange text-white rounded-3 p-2 shadow-sm" style="width:38px; height:38px;">
-                    <i class="fa-solid fa-bus-simple fs-5"></i>
-                </span>
-                <span class="fs-4 fw-bold tracking-tight text-navy" style="color:var(--primary-navy);">FREE<span class="text-gradient-orange">ALLA</span></span>
+            <a class="navbar-brand" href="/">
+                <i class="fa-solid fa-bus-simple text-apple-blue fs-4"></i>
+                <span class="fw-bold tracking-tight ms-1">FREE<span class="text-apple-blue">ALLA</span></span>
             </a>
             <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#freeallaNav">
-                <i class="fa-solid fa-bars-staggered fs-4"></i>
+                <i class="fa-solid fa-bars fs-5" style="color: var(--color-text-primary);"></i>
             </button>
             <div class="collapse navbar-collapse" id="freeallaNav">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
-                    <li class="nav-item"><a class="nav-link fw-semibold" href="/"><i class="fa-solid fa-house me-1"></i> Home</a></li>
-                    <li class="nav-item"><a class="nav-link active fw-semibold text-primary" href="/search"><i class="fa-solid fa-magnifying-glass me-1"></i> Search Buses</a></li>
-                    <li class="nav-item"><a class="nav-link fw-semibold" href="/my-bookings"><i class="fa-solid fa-ticket me-1"></i> My Bookings</a></li>
-                    <li class="nav-item"><a class="nav-link fw-semibold" href="/admin"><i class="fa-solid fa-shield-halved me-1 text-danger"></i> Admin Portal</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/"><i class="fa-solid fa-house me-1 opacity-75"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/search"><i class="fa-solid fa-magnifying-glass me-1 opacity-75"></i> Search Buses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/my-bookings"><i class="fa-solid fa-ticket me-1 opacity-75"></i> My Bookings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/admin"><i class="fa-solid fa-shield-halved me-1 text-apple-blue"></i> Admin Portal</a></li>
                 </ul>
                 <div class="d-flex align-items-center gap-3">
-                    <button class="btn btn-light rounded-circle p-2 text-muted shadow-sm" onclick="toggleTheme()" title="Toggle Dark/Light Mode" style="width:38px; height:38px;">
+                    <button class="btn btn-outline-secondary p-2" onclick="toggleTheme()" title="Toggle Dark/Light Mode" style="width:36px; height:36px; border-radius: 50% !important;">
                         <i class="fa-solid fa-moon"></i>
                     </button>
                     <div id="navbar-auth-container" class="d-flex align-items-center gap-2"></div>
@@ -46,17 +44,17 @@
         </div>
     </nav>
 
-    <!-- SEARCH CRITERIA HEADER BAR -->
-    <div class="bg-burgundy text-white py-3 border-bottom" style="border-color: #C5A059 !important;">
+    <!-- SEARCH CRITERIA HEADER BAR (Apple Store Bar) -->
+    <div class="py-4 border-bottom" style="background-color: var(--color-canvas);">
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div>
                 <div class="d-flex align-items-center gap-2">
-                    <h4 class="fw-bold font-serif mb-0 text-white" id="headerRouteTitle">Available Buses</h4>
-                    <span class="badge bg-gold text-dark px-3 py-1 micro-label" id="busCountBadge">Loading...</span>
+                    <h3 class="fw-bold mb-0" id="headerRouteTitle">Available Buses</h3>
+                    <span class="badge badge-apple-blue" id="busCountBadge">Loading...</span>
                 </div>
-                <p class="small text-light opacity-90 mb-0 font-serif fst-italic" id="headerDateSub">Select your journey preferences &bull; Illi Free Alla Guru!</p>
+                <p class="small text-muted mb-0" id="headerDateSub">Select your journey preferences &bull; Illi seat booking ide, payment compulsory ide!</p>
             </div>
-            <button class="btn btn-sm btn-outline-light px-3 micro-label" data-bs-toggle="collapse" data-bs-target="#modifySearchBox">
+            <button class="btn btn-secondary px-4 py-2" data-bs-toggle="collapse" data-bs-target="#modifySearchBox">
                 <i class="fa-solid fa-pen-to-square me-1"></i> Modify Search
             </button>
         </div>
@@ -343,17 +341,17 @@
                         <!-- Left: Bus Details -->
                         <div class="col-lg-4 col-md-12">
                             <div class="d-flex align-items-center gap-2 mb-1">
-                                <h5 class="fw-bold mb-0 text-main font-serif">${bus.operatorName}</h5>
-                                <span class="badge bg-success text-white px-2 py-1 small" style="font-size:11px;">
+                                <h5 class="fw-bold mb-0 text-main">${bus.operatorName}</h5>
+                                <span class="badge bg-success text-white px-2 py-1 small" style="font-size:11px; border-radius: 980px !important;">
                                     <i class="fa-solid fa-star"></i> ${bus.rating}
                                 </span>
                             </div>
                             <div class="d-flex align-items-center gap-2 mb-2">
-                                <span class="badge border micro-label" style="background: var(--bg-page); color: var(--color-primary); border-color: var(--border-color) !important;">${bus.categoryBadge}</span>
+                                <span class="badge badge-apple-blue">${bus.categoryBadge}</span>
                                 <span class="small text-muted font-monospace">${bus.busNumber}</span>
                             </div>
-                            <div class="small text-muted micro-label">
-                                <i class="fa-solid fa-location-dot me-1 text-burgundy"></i> ${bus.sourceCity || 'Source'} ➔ ${bus.destinationCity || 'Destination'}
+                            <div class="small text-muted">
+                                <i class="fa-solid fa-location-dot me-1 text-apple-blue"></i> ${bus.sourceCity || 'Source'} ➔ ${bus.destinationCity || 'Destination'}
                             </div>
                         </div>
 
@@ -361,16 +359,16 @@
                         <div class="col-lg-4 col-md-6 text-lg-center">
                             <div class="d-flex justify-content-between justify-content-lg-center align-items-center gap-3">
                                 <div>
-                                    <h4 class="fw-bold mb-0 text-main font-serif">${formatTime(bus.departureTime)}</h4>
-                                    <small class="text-muted micro-label">${bus.sourceCity || ''}</small>
+                                    <h4 class="fw-bold mb-0 text-main">${formatTime(bus.departureTime)}</h4>
+                                    <small class="text-muted">${bus.sourceCity || ''}</small>
                                 </div>
                                 <div class="text-center px-2">
-                                    <span class="badge border micro-label px-2 py-1" style="background: var(--bg-page); color: var(--color-accent); border-color: var(--border-color) !important;">${bus.durationHours} HRS</span>
-                                    <div class="border-top border-1 my-1" style="width: 50px; border-color: var(--color-accent) !important;"></div>
+                                    <span class="badge badge-apple-neutral px-3 py-1">${bus.durationHours} hrs</span>
+                                    <div class="border-top my-1" style="width: 50px; border-color: var(--color-border) !important;"></div>
                                 </div>
                                 <div>
-                                    <h4 class="fw-bold mb-0 text-main font-serif">${formatTime(bus.arrivalTime)}</h4>
-                                    <small class="text-muted micro-label">${bus.destinationCity || ''}</small>
+                                    <h4 class="fw-bold mb-0 text-main">${formatTime(bus.arrivalTime)}</h4>
+                                    <small class="text-muted">${bus.destinationCity || ''}</small>
                                 </div>
                             </div>
                         </div>
@@ -378,26 +376,26 @@
                         <!-- Right: Pricing & Select Seats CTA -->
                         <div class="col-lg-4 col-md-6 text-lg-end">
                             <div class="mb-2">
-                                <span class="text-muted small micro-label">Starting from</span>
-                                <h3 class="fw-bold text-burgundy font-serif mb-0">${formatCurrency(bus.dynamicFare)}</h3>
+                                <span class="text-muted small">Starting from</span>
+                                <h3 class="fw-bold mb-0 text-main">${formatCurrency(bus.dynamicFare)}</h3>
                                 <small class="text-muted fw-semibold">
-                                    <i class="fa-solid fa-couch text-success me-1"></i> ${bus.availableSeats} Seats Left
+                                    <i class="fa-solid fa-couch text-apple-blue me-1"></i> ${bus.availableSeats} Seats Left
                                 </small>
                             </div>
-                            <button class="btn btn-primary px-4 py-2 fw-bold text-white shadow-sm"
+                            <button class="btn btn-primary px-4 py-2"
                                     onclick="goToSeatSelection(${bus.id})">
-                                SELECT SEATS <i class="fa-solid fa-arrow-right ms-1"></i>
+                                Select Seats &gt;
                             </button>
                         </div>
 
                     </div>
 
-                    <!-- Amenities Bar -->
+                    <!-- Amenities Bar (Apple Pill Tags) -->
                     <div class="pt-3 mt-3 border-top d-flex flex-wrap gap-2 align-items-center" style="border-color: var(--border-color) !important;">
-                        <small class="text-muted fw-bold me-1 micro-label">Amenities:</small>
+                        <small class="text-muted fw-semibold me-1">Amenities:</small>
                         ${(bus.amenities || []).map(a => `
-                            <span class="badge border micro-label px-2 py-1" style="background: var(--bg-page); color: var(--text-main); border-color: var(--border-color) !important;">
-                                <i class="fa-solid fa-check text-gold me-1"></i> ${a}
+                            <span class="badge badge-apple-neutral px-3 py-1">
+                                <i class="fa-solid fa-check text-apple-blue me-1"></i> ${a}
                             </span>
                         `).join('')}
                     </div>

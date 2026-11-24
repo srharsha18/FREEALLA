@@ -4,72 +4,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FREEALLA – Karnataka's Premier Bus Booking | Free Ride Bekandre Bere Kade Hogi Guru!</title>
-    <!-- Google Fonts: Playfair Display (Headings) & Raleway (Body) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-    <!-- Bootstrap 5 CSS -->
+    <!-- Bootstrap 5 CSS (Layout Grid) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- FontAwesome 6 -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    <!-- Custom Stylesheet (Stitch Design Tokens: Ivory, Burgundy & Gold, 0px Radius) -->
-    <link rel="stylesheet" href="/css/styles.css?v=4">
+    <!-- Apple (IN) Design System Stylesheet -->
+    <link rel="stylesheet" href="/css/styles.css?v=5">
 </head>
 <body>
 
     <!-- ================================================================= -->
-    <!-- TOP PARODY ANNOUNCEMENT BANNER -->
+    <!-- TOP PARODY ANNOUNCEMENT STRIP (Apple Store Header Banner) -->
     <!-- ================================================================= -->
-    <div class="bg-burgundy text-white py-2 px-3 border-bottom text-center small micro-label" style="border-color: #C5A059 !important; font-size: 0.725rem;">
-        <span class="text-gold me-2">⚡ KANGLISH PARODY NOTICE:</span>
-        <span class="fw-semibold">"Free ride bekandre bere kade hogi guru! Illi seat booking ide, payment compulsory ide!"</span>
-        <span class="badge bg-gold text-dark ms-2">100% PAID</span>
+    <div class="py-2 px-3 text-center border-bottom small" style="background-color: var(--color-surface-neutral); color: var(--color-text-secondary); font-size: 12px;">
+        <span>Free ride bekandre bere kade hogi guru! Illi seat booking ide, payment compulsory ide.</span>
+        <a href="#parody-details" class="text-apple-blue text-decoration-none ms-2 fw-semibold">Learn more &gt;</a>
     </div>
 
     <!-- ================================================================= -->
-    <!-- NAVBAR (Sharp Architectural 0px Borders) -->
+    <!-- FROSTED GLASS NAVBAR -->
     <!-- ================================================================= -->
-    <nav class="navbar navbar-expand-lg sticky-top bg-white border-bottom py-3" style="border-color: var(--color-border) !important;">
+    <nav class="navbar navbar-expand-lg sticky-top py-2">
         <div class="container">
-            <!-- Brand Logo: Burgundy and Gold with Playfair Display -->
-            <a class="navbar-brand d-flex align-items-center gap-2" href="/">
-                <span class="d-inline-flex justify-content-center align-items-center bg-burgundy text-white p-2 border" style="width:40px; height:40px; border-color: #C5A059 !important;">
-                    <i class="fa-solid fa-bus-simple fs-5 text-gold"></i>
-                </span>
-                <div class="d-flex flex-column">
-                    <span class="fs-4 fw-bold font-serif tracking-tight" style="color:var(--color-primary); letter-spacing: -0.02em;">
-                        FREE<span class="text-gold">ALLA</span>
-                    </span>
-                    <span class="micro-label text-muted" style="font-size: 8px !important; letter-spacing: 0.15em;">KARNATAKA LUXURY BUSES</span>
-                </div>
+            <!-- Brand Logo: Apple Minimalist Style -->
+            <a class="navbar-brand" href="/">
+                <i class="fa-solid fa-bus-simple text-apple-blue fs-4"></i>
+                <span class="fw-bold tracking-tight ms-1">FREE<span class="text-apple-blue">ALLA</span></span>
             </a>
 
             <!-- Mobile Toggle -->
             <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#freeallaNav">
-                <i class="fa-solid fa-bars fs-4 text-burgundy"></i>
+                <i class="fa-solid fa-bars fs-5" style="color: var(--color-text-primary);"></i>
             </button>
 
             <!-- Nav Links -->
             <div class="collapse navbar-collapse" id="freeallaNav">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-2">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
                     <li class="nav-item">
-                        <a class="nav-link active fw-bold text-burgundy micro-label" href="/"><i class="fa-solid fa-house me-1"></i> Home</a>
+                        <a class="nav-link active" href="/"><i class="fa-solid fa-house me-1 opacity-75"></i> Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fw-bold text-muted micro-label" href="/search"><i class="fa-solid fa-magnifying-glass me-1"></i> Search Buses</a>
+                        <a class="nav-link" href="/search"><i class="fa-solid fa-magnifying-glass me-1 opacity-75"></i> Search Buses</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fw-bold text-muted micro-label" href="/my-bookings"><i class="fa-solid fa-ticket me-1"></i> My Bookings</a>
+                        <a class="nav-link" href="/my-bookings"><i class="fa-solid fa-ticket me-1 opacity-75"></i> My Bookings</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fw-bold text-burgundy micro-label" href="/admin"><i class="fa-solid fa-shield-halved me-1 text-gold"></i> Admin Portal</a>
+                        <a class="nav-link" href="/admin"><i class="fa-solid fa-shield-halved me-1 text-apple-blue"></i> Admin Portal</a>
                     </li>
                 </ul>
 
                 <!-- Right Side Actions: Theme switch & Auth -->
                 <div class="d-flex align-items-center gap-3">
-                    <!-- Dark Mode Switch -->
-                    <button class="btn btn-outline-secondary p-2 text-muted border" onclick="toggleTheme()" title="Toggle Dark/Light Mode" style="width:38px; height:38px; border-color: var(--color-border) !important;">
+                    <!-- Dark / Light Mode Switch -->
+                    <button class="btn btn-outline-secondary p-2" onclick="toggleTheme()" title="Toggle Dark/Light Mode" style="width:36px; height:36px; border-radius: 50% !important;">
                         <i class="fa-solid fa-moon"></i>
                     </button>
 
@@ -81,41 +69,39 @@
     </nav>
 
     <!-- ================================================================= -->
-    <!-- HERO SECTION (Editorial Stitch Burgundy, Playfair Display) -->
+    <!-- HERO SECTION (Apple Keynote Style Showcase) -->
     <!-- ================================================================= -->
-    <header class="hero-wrapper text-center">
-        <div class="hero-pattern"></div>
-        <div class="container position-relative z-1 py-4">
-            <!-- Parody Badge -->
-            <div class="mb-3">
-                <span class="badge px-3 py-2 fw-bold text-dark border" style="background-color: #FAFAF7; border-color: #C5A059 !important; letter-spacing: 0.12em;">
-                    <i class="fa-solid fa-crown text-gold me-1"></i> ಕನ್ನಡ ನಾಡಿನ ನಂ.1 ಬಸ್ ಬುಕಿಂಗ್ &bull; FICTIONAL PARODY
-                </span>
+    <header class="hero-wrapper">
+        <div class="container py-4">
+            <!-- Eyebrow Tag -->
+            <div class="hero-eyebrow">
+                <i class="fa-solid fa-crown text-apple-orange me-1"></i> ಕನ್ನಡ ನಾಡಿನ ನಂ.1 ಬಸ್ ಬುಕಿಂಗ್ &bull; FICTIONAL PARODY
             </div>
 
-            <!-- Primary Tagline -->
-            <h1 class="display-3 fw-bold mb-3 font-serif text-white">
+            <!-- Main Headline -->
+            <h1 class="hero-title">
                 Free ride bekandre <br class="d-none d-md-block">
-                <span class="text-gold fst-italic">bere kade hogi guru!</span>
+                <span class="text-apple-blue">bere kade hogi guru!</span>
             </h1>
 
-            <!-- Secondary Tagline -->
-            <p class="lead text-light opacity-90 mx-auto mb-4" style="max-width: 720px; font-size: 1.15rem; font-weight: 300;">
-                <strong class="text-gold fw-bold">Illi seat booking ide, payment compulsory ide!</strong> Experience premium intercity bus travel across Karnataka with live visual seat selection, guaranteed AC, instant UPI passes, and verified fleet operators.
+            <!-- Subtitle -->
+            <p class="hero-subtitle">
+                Illi seat booking ide, payment compulsory ide. Experience premium intercity bus travel across Karnataka with live visual seat selection, guaranteed AC, and instant digital boarding passes.
             </p>
 
-            <div class="d-flex justify-content-center gap-2 flex-wrap micro-label opacity-75">
-                <span><i class="fa-solid fa-check text-gold me-1"></i> ZERO FREE TICKETS</span>
-                <span class="mx-2 text-gold">•</span>
-                <span><i class="fa-solid fa-check text-gold me-1"></i> 100% CONFIRMED BERTHS</span>
-                <span class="mx-2 text-gold">•</span>
-                <span><i class="fa-solid fa-check text-gold me-1"></i> REALISTIC TRAFFIC DELAY ESTIMATOR</span>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="/search" class="btn btn-primary px-4 py-2">
+                    Book a Journey &gt;
+                </a>
+                <a href="#popular-routes" class="btn btn-secondary px-4 py-2">
+                    Explore Routes
+                </a>
             </div>
         </div>
     </header>
 
     <!-- ================================================================= -->
-    <!-- FLOATING SEARCH WIDGET (Sharp 0px Borders & Ivory Cards) -->
+    <!-- FLOATING SEARCH WIDGET (Apple Rounded 28px Card) -->
     <!-- ================================================================= -->
     <section class="container">
         <div class="floating-search-card">
@@ -123,12 +109,12 @@
                 <div class="row g-3 align-items-center">
                     <!-- From City -->
                     <div class="col-lg-3 col-md-6">
-                        <label class="form-label small fw-bold text-muted mb-1 micro-label">
-                            <i class="fa-solid fa-location-dot text-burgundy me-1"></i> FROM CITY (ಹೊರಡುವ ಸ್ಥಳ)
+                        <label class="form-label small text-muted mb-1 micro-label">
+                            <i class="fa-solid fa-location-dot text-apple-blue me-1"></i> FROM CITY
                         </label>
                         <div class="input-group">
-                            <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-map-pin text-gold"></i></span>
-                            <input list="fromCityList" id="searchFrom" class="form-control form-control-lg border-start-0 fs-6 fw-bold" placeholder="e.g. Bengaluru" required>
+                            <span class="input-group-text border-end-0"><i class="fa-solid fa-plane-departure"></i></span>
+                            <input list="fromCityList" id="searchFrom" class="form-control border-start-0 fw-semibold" placeholder="e.g. Bengaluru" required>
                             <datalist id="fromCityList">
                                 <option value="Bengaluru">
                                 <option value="Mysuru">
@@ -145,19 +131,19 @@
 
                     <!-- Swap Button -->
                     <div class="col-lg-1 col-md-12 text-center d-none d-lg-block">
-                        <button type="button" class="btn btn-outline-secondary mt-3 p-2 border" style="width:42px; height:42px; border-color: var(--color-border) !important;" onclick="swapCities()" title="Swap Cities">
-                            <i class="fa-solid fa-arrow-right-arrow-left text-burgundy"></i>
+                        <button type="button" class="btn btn-outline-secondary mt-3 p-2" style="width:40px; height:40px; border-radius: 50% !important;" onclick="swapCities()" title="Swap Cities">
+                            <i class="fa-solid fa-arrow-right-arrow-left text-apple-blue"></i>
                         </button>
                     </div>
 
                     <!-- To City -->
                     <div class="col-lg-3 col-md-6">
-                        <label class="form-label small fw-bold text-muted mb-1 micro-label">
-                            <i class="fa-solid fa-location-crosshairs text-burgundy me-1"></i> TO CITY (ತಲುಪುವ ಸ್ಥಳ)
+                        <label class="form-label small text-muted mb-1 micro-label">
+                            <i class="fa-solid fa-location-crosshairs text-apple-orange me-1"></i> TO CITY
                         </label>
                         <div class="input-group">
-                            <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-flag-checkered text-gold"></i></span>
-                            <input list="toCityList" id="searchTo" class="form-control form-control-lg border-start-0 fs-6 fw-bold" placeholder="e.g. Mysuru" required>
+                            <span class="input-group-text border-end-0"><i class="fa-solid fa-plane-arrival"></i></span>
+                            <input list="toCityList" id="searchTo" class="form-control border-start-0 fw-semibold" placeholder="e.g. Mysuru" required>
                             <datalist id="toCityList">
                                 <option value="Mysuru">
                                 <option value="Mangaluru">
@@ -174,20 +160,20 @@
 
                     <!-- Travel Date -->
                     <div class="col-lg-3 col-md-6">
-                        <label class="form-label small fw-bold text-muted mb-1 micro-label">
-                            <i class="fa-regular fa-calendar-days text-burgundy me-1"></i> JOURNEY DATE (ದಿನಾಂಕ)
+                        <label class="form-label small text-muted mb-1 micro-label">
+                            <i class="fa-regular fa-calendar-days text-apple-blue me-1"></i> JOURNEY DATE
                         </label>
                         <div class="input-group">
-                            <span class="input-group-text bg-white border-end-0"><i class="fa-regular fa-calendar text-gold"></i></span>
-                            <input type="date" id="searchDate" class="form-control form-control-lg border-start-0 fs-6 fw-bold" required>
+                            <span class="input-group-text border-end-0"><i class="fa-regular fa-calendar"></i></span>
+                            <input type="date" id="searchDate" class="form-control border-start-0 fw-semibold" required>
                         </div>
                     </div>
 
                     <!-- CTA Button -->
                     <div class="col-lg-2 col-md-6">
                         <label class="form-label d-none d-lg-block">&nbsp;</label>
-                        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold border-0 shadow">
-                            <i class="fa-solid fa-magnifying-glass me-1"></i> SEARCH BUSES
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                            <i class="fa-solid fa-magnifying-glass me-1"></i> Search Buses
                         </button>
                     </div>
                 </div>
@@ -196,82 +182,82 @@
     </section>
 
     <!-- ================================================================= -->
-    <!-- POPULAR KARNATAKA ROUTES SECTION -->
+    <!-- POPULAR KARNATAKA ROUTES SECTION (Apple Store Showcase Cards) -->
     <!-- ================================================================= -->
-    <section class="py-5">
+    <section class="py-5" id="popular-routes">
         <div class="container py-3">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 pb-2 border-bottom" style="border-color: var(--color-border) !important;">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 pb-2">
                 <div>
-                    <span class="text-gold fw-bold text-uppercase micro-label">ಜನಪ್ರಿಯ ಮಾರ್ಗಗಳು &bull; POPULAR ROUTES</span>
-                    <h2 class="display-6 fw-bold font-serif mb-1">Karnataka's Most Booked Routes</h2>
-                    <p class="text-muted small mb-0">Direct express buses connecting Karnataka's major business & tourist hubs</p>
+                    <span class="badge badge-apple-blue mb-2">POPULAR ROUTES</span>
+                    <h2 class="display-6 fw-bold mb-1">Explore Karnataka in Comfort.</h2>
+                    <p class="text-muted small mb-0">Direct express buses connecting major tech and cultural hubs.</p>
                 </div>
-                <a href="/search" class="text-burgundy fw-bold micro-label text-decoration-none mt-2 mt-md-0">
-                    VIEW ALL ROUTES <i class="fa-solid fa-arrow-right ms-1"></i>
+                <a href="/search" class="text-apple-blue fw-semibold text-decoration-none mt-2 mt-md-0 small">
+                    View all routes &gt;
                 </a>
             </div>
 
             <div class="row g-4">
                 <!-- Route 1: Bengaluru ➔ Mysuru -->
                 <div class="col-md-6 col-lg-3">
-                    <div class="card h-100 p-3 bg-white" onclick="quickSearch('Bengaluru', 'Mysuru')" style="cursor:pointer;">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="badge bg-burgundy text-white px-2 py-1"><i class="fa-solid fa-bolt text-gold me-1"></i> HIGH FREQUENCY</span>
-                            <span class="fw-bold text-burgundy fs-5 font-serif">₹350</span>
-                        </div>
-                        <h5 class="fw-bold font-serif mb-1">Bengaluru ➔ Mysuru</h5>
-                        <p class="text-muted small mb-2"><i class="fa-solid fa-road me-1 text-gold"></i> 145 km &bull; ~2.5 hrs (Expressway)</p>
-                        <div class="d-flex align-items-center justify-content-between pt-2 border-top">
-                            <span class="micro-label text-muted">Namma Airavata</span>
-                            <span class="text-burgundy fw-bold micro-label">Book Now &rarr;</span>
+                    <div class="card h-100 p-4" onclick="quickSearch('Bengaluru', 'Mysuru')" style="cursor:pointer;">
+                        <span class="badge badge-apple-blue align-self-start mb-3">HIGH FREQUENCY</span>
+                        <h4 class="fw-bold mb-1">Bengaluru ➔ Mysuru</h4>
+                        <p class="text-muted small mb-3">145 km &bull; ~2.5 hrs via Expressway</p>
+                        <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted d-block" style="font-size:11px;">From</small>
+                                <span class="fw-bold fs-5">₹350</span>
+                            </div>
+                            <span class="text-apple-blue fw-semibold small">Book &gt;</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Route 2: Bengaluru ➔ Mangaluru -->
                 <div class="col-md-6 col-lg-3">
-                    <div class="card h-100 p-3 bg-white" onclick="quickSearch('Bengaluru', 'Mangaluru')" style="cursor:pointer;">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="badge bg-burgundy text-white px-2 py-1"><i class="fa-solid fa-moon text-gold me-1"></i> NIGHT SLEEPER</span>
-                            <span class="fw-bold text-burgundy fs-5 font-serif">₹850</span>
-                        </div>
-                        <h5 class="fw-bold font-serif mb-1">Bengaluru ➔ Mangaluru</h5>
-                        <p class="text-muted small mb-2"><i class="fa-solid fa-road me-1 text-gold"></i> 350 km &bull; ~7.5 hrs (Shiradi Ghat)</p>
-                        <div class="d-flex align-items-center justify-content-between pt-2 border-top">
-                            <span class="micro-label text-muted">Karavali Diamond</span>
-                            <span class="text-burgundy fw-bold micro-label">Book Now &rarr;</span>
+                    <div class="card h-100 p-4" onclick="quickSearch('Bengaluru', 'Mangaluru')" style="cursor:pointer;">
+                        <span class="badge badge-apple-blue align-self-start mb-3">OVERNIGHT SLEEPER</span>
+                        <h4 class="fw-bold mb-1">Bengaluru ➔ Mangaluru</h4>
+                        <p class="text-muted small mb-3">350 km &bull; ~7.5 hrs via Shiradi Ghat</p>
+                        <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted d-block" style="font-size:11px;">From</small>
+                                <span class="fw-bold fs-5">₹850</span>
+                            </div>
+                            <span class="text-apple-blue fw-semibold small">Book &gt;</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Route 3: Bengaluru ➔ Hubballi -->
                 <div class="col-md-6 col-lg-3">
-                    <div class="card h-100 p-3 bg-white" onclick="quickSearch('Bengaluru', 'Hubballi')" style="cursor:pointer;">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="badge bg-burgundy text-white px-2 py-1"><i class="fa-solid fa-star text-gold me-1"></i> POPULAR</span>
-                            <span class="fw-bold text-burgundy fs-5 font-serif">₹680</span>
-                        </div>
-                        <h5 class="fw-bold font-serif mb-1">Bengaluru ➔ Hubballi</h5>
-                        <p class="text-muted small mb-2"><i class="fa-solid fa-road me-1 text-gold"></i> 410 km &bull; ~7.0 hrs (NH 48)</p>
-                        <div class="d-flex align-items-center justify-content-between pt-2 border-top">
-                            <span class="micro-label text-muted">North KA Rajahamsa</span>
-                            <span class="text-burgundy fw-bold micro-label">Book Now &rarr;</span>
+                    <div class="card h-100 p-4" onclick="quickSearch('Bengaluru', 'Hubballi')" style="cursor:pointer;">
+                        <span class="badge badge-apple-orange align-self-start mb-3">BUSINESS EXPRESS</span>
+                        <h4 class="fw-bold mb-1">Bengaluru ➔ Hubballi</h4>
+                        <p class="text-muted small mb-3">410 km &bull; ~7.0 hrs via NH 48</p>
+                        <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted d-block" style="font-size:11px;">From</small>
+                                <span class="fw-bold fs-5">₹680</span>
+                            </div>
+                            <span class="text-apple-blue fw-semibold small">Book &gt;</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Route 4: Bengaluru ➔ Belagavi -->
                 <div class="col-md-6 col-lg-3">
-                    <div class="card h-100 p-3 bg-white" onclick="quickSearch('Bengaluru', 'Belagavi')" style="cursor:pointer;">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="badge bg-burgundy text-white px-2 py-1"><i class="fa-solid fa-gem text-gold me-1"></i> MULTI-AXLE</span>
-                            <span class="fw-bold text-burgundy fs-5 font-serif">₹980</span>
-                        </div>
-                        <h5 class="fw-bold font-serif mb-1">Bengaluru ➔ Belagavi</h5>
-                        <p class="text-muted small mb-2"><i class="fa-solid fa-road me-1 text-gold"></i> 505 km &bull; ~8.5 hrs (Kunda City)</p>
-                        <div class="d-flex align-items-center justify-content-between pt-2 border-top">
-                            <span class="micro-label text-muted">Kunda Express Volvo</span>
-                            <span class="text-burgundy fw-bold micro-label">Book Now &rarr;</span>
+                    <div class="card h-100 p-4" onclick="quickSearch('Bengaluru', 'Belagavi')" style="cursor:pointer;">
+                        <span class="badge badge-apple-blue align-self-start mb-3">MULTI-AXLE LUXURY</span>
+                        <h4 class="fw-bold mb-1">Bengaluru ➔ Belagavi</h4>
+                        <p class="text-muted small mb-3">505 km &bull; ~8.5 hrs via Golden Quad</p>
+                        <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted d-block" style="font-size:11px;">From</small>
+                                <span class="fw-bold fs-5">₹980</span>
+                            </div>
+                            <span class="text-apple-blue fw-semibold small">Book &gt;</span>
                         </div>
                     </div>
                 </div>
@@ -280,37 +266,37 @@
     </section>
 
     <!-- ================================================================= -->
-    <!-- PARODY CONCEPT EXPLAINER: WHY FREEALLA? -->
+    <!-- PARODY CONCEPT EXPLAINER: WHY FREEALLA? (Apple Features Grid) -->
     <!-- ================================================================= -->
-    <section class="py-5" style="background-color: #F4F3EE; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+    <section class="py-5" id="parody-details" style="background-color: var(--color-canvas);">
         <div class="container py-3">
             <div class="text-center mb-5">
-                <span class="badge bg-burgundy text-white px-3 py-2 mb-2 micro-label">THE FREEALLA GUARANTEE</span>
-                <h2 class="display-6 fw-bold font-serif">Why Smart Passengers Choose FREEALLA?</h2>
-                <p class="text-muted small mx-auto" style="max-width: 600px;">
+                <span class="badge badge-apple-neutral mb-2">THE FREEALLA DIFFERENCE</span>
+                <h2 class="display-6 fw-bold">Why Smart Travelers Choose FREEALLA?</h2>
+                <p class="text-muted mx-auto" style="max-width: 620px;">
                     <em>"Free ride bekandre bere kade hogi guru — illi premium seat, guaranteed AC, and peaceful travel sigathe!"</em>
                 </p>
             </div>
 
             <div class="row g-4">
                 <div class="col-md-3">
-                    <div class="card h-100 p-4 bg-white border">
-                        <div class="mb-3 text-burgundy fs-2">
-                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                    <div class="card h-100 p-4">
+                        <div class="mb-3 text-apple-blue fs-3">
+                            <i class="fa-solid fa-credit-card"></i>
                         </div>
-                        <h5 class="fw-bold font-serif mb-2">100% Strictly Paid</h5>
+                        <h5 class="fw-bold mb-2">100% Strictly Paid</h5>
                         <p class="text-muted small mb-0">
-                            Zero confusion, zero overcrowded rushes. Every passenger pays fairly for clean, confirmed, reserved seating.
+                            Zero confusion, zero crowded rushes. Every passenger pays fairly for guaranteed, clean, reserved seating.
                         </p>
                     </div>
                 </div>
 
                 <div class="col-md-3">
-                    <div class="card h-100 p-4 bg-white border">
-                        <div class="mb-3 text-gold fs-2">
+                    <div class="card h-100 p-4">
+                        <div class="mb-3 text-apple-orange fs-3">
                             <i class="fa-solid fa-couch"></i>
                         </div>
-                        <h5 class="fw-bold font-serif mb-2">Live Seat & AC Inspector</h5>
+                        <h5 class="fw-bold mb-2">Live Seat & AC Inspector</h5>
                         <p class="text-muted small mb-0">
                             Interactive visual bus chassis map. Inspect upper/lower sleeper berths and window views before you spend a single rupee.
                         </p>
@@ -318,25 +304,25 @@
                 </div>
 
                 <div class="col-md-3">
-                    <div class="card h-100 p-4 bg-white border">
-                        <div class="mb-3 text-burgundy fs-2">
+                    <div class="card h-100 p-4">
+                        <div class="mb-3 text-apple-blue fs-3">
                             <i class="fa-solid fa-qrcode"></i>
                         </div>
-                        <h5 class="fw-bold font-serif mb-2">Instant Dynamic UPI QR</h5>
+                        <h5 class="fw-bold mb-2">Instant Dynamic UPI QR</h5>
                         <p class="text-muted small mb-0">
-                            Scan with GPay, PhonePe, Paytm, or BHIM. Instant NPCI gateway simulation with tamper-proof digital QR boarding passes.
+                            Scan with GPay, PhonePe, Paytm, or BHIM. Instant simulated gateway processing with verified digital boarding passes.
                         </p>
                     </div>
                 </div>
 
                 <div class="col-md-3">
-                    <div class="card h-100 p-4 bg-white border">
-                        <div class="mb-3 text-gold fs-2">
+                    <div class="card h-100 p-4">
+                        <div class="mb-3 text-apple-orange fs-3">
                             <i class="fa-solid fa-traffic-light"></i>
                         </div>
-                        <h5 class="fw-bold font-serif mb-2">Silk Board ETA Calibrator</h5>
+                        <h5 class="fw-bold mb-2">Silk Board ETA Calibrator</h5>
                         <p class="text-muted small mb-0">
-                            Realistic travel durations accounting for Bangalore's iconic bottlenecks: Silk Board, Tin Factory, and Yeshwantpur flyovers!
+                            Realistic journey time calculations incorporating Bangalore's legendary Silk Board and Tin Factory bottlenecks.
                         </p>
                     </div>
                 </div>
@@ -345,41 +331,41 @@
     </section>
 
     <!-- ================================================================= -->
-    <!-- KARNATAKA OPERATORS FLEET -->
+    <!-- VERIFIED FLEET OPERATORS (Apple Store Partner Chips) -->
     <!-- ================================================================= -->
     <section class="py-5">
         <div class="container py-3">
-            <div class="text-center mb-5">
-                <span class="text-gold fw-bold text-uppercase micro-label">ನಮ್ಮ ಬಸ್ಸುಗಳು &bull; VERIFIED FLEETS</span>
-                <h2 class="display-6 fw-bold font-serif">Premium Fleet Operators Across Karnataka</h2>
+            <div class="text-center mb-4">
+                <span class="badge badge-apple-neutral mb-2">VERIFIED OPERATORS</span>
+                <h3 class="fw-bold">Premium Fleets Across Karnataka</h3>
             </div>
-            <div class="row g-4">
+            <div class="row g-3 justify-content-center">
                 <div class="col-6 col-md-3 text-center">
-                    <div class="p-3 border bg-white shadow-sm">
-                        <i class="fa-solid fa-bus-simple fs-2 text-burgundy mb-2"></i>
-                        <h6 class="fw-bold font-serif mb-0">Namma Airavata</h6>
-                        <small class="text-muted micro-label">Scania Multi-Axle</small>
+                    <div class="card p-3 h-100 d-flex flex-column align-items-center justify-content-center">
+                        <i class="fa-solid fa-bus-simple fs-2 text-apple-blue mb-2"></i>
+                        <h6 class="fw-bold mb-0">Namma Airavata</h6>
+                        <small class="text-muted" style="font-size:12px;">Scania Multi-Axle</small>
                     </div>
                 </div>
                 <div class="col-6 col-md-3 text-center">
-                    <div class="p-3 border bg-white shadow-sm">
-                        <i class="fa-solid fa-crown fs-2 text-gold mb-2"></i>
-                        <h6 class="fw-bold font-serif mb-0">Guru Rajahamsa</h6>
-                        <small class="text-muted micro-label">Payment Compulsory</small>
+                    <div class="card p-3 h-100 d-flex flex-column align-items-center justify-content-center">
+                        <i class="fa-solid fa-crown fs-2 text-apple-orange mb-2"></i>
+                        <h6 class="fw-bold mb-0">Guru Rajahamsa</h6>
+                        <small class="text-muted" style="font-size:12px;">Payment Compulsory</small>
                     </div>
                 </div>
                 <div class="col-6 col-md-3 text-center">
-                    <div class="p-3 border bg-white shadow-sm">
-                        <i class="fa-solid fa-water fs-2 text-burgundy mb-2"></i>
-                        <h6 class="fw-bold font-serif mb-0">Karavali Diamond</h6>
-                        <small class="text-muted micro-label">Shiradi Ghat Special</small>
+                    <div class="card p-3 h-100 d-flex flex-column align-items-center justify-content-center">
+                        <i class="fa-solid fa-water fs-2 text-apple-blue mb-2"></i>
+                        <h6 class="fw-bold mb-0">Karavali Diamond</h6>
+                        <small class="text-muted" style="font-size:12px;">Shiradi Ghat Special</small>
                     </div>
                 </div>
                 <div class="col-6 col-md-3 text-center">
-                    <div class="p-3 border bg-white shadow-sm">
-                        <i class="fa-solid fa-feather-pointed fs-2 text-gold mb-2"></i>
-                        <h6 class="fw-bold font-serif mb-0">Kunda City Volvo</h6>
-                        <small class="text-muted micro-label">Belagavi Express</small>
+                    <div class="card p-3 h-100 d-flex flex-column align-items-center justify-content-center">
+                        <i class="fa-solid fa-feather-pointed fs-2 text-apple-orange mb-2"></i>
+                        <h6 class="fw-bold mb-0">Kunda City Volvo</h6>
+                        <small class="text-muted" style="font-size:12px;">Belagavi Express</small>
                     </div>
                 </div>
             </div>
@@ -387,106 +373,100 @@
     </section>
 
     <!-- ================================================================= -->
-    <!-- FOOTER (Educational Parody Disclaimer) -->
+    <!-- APPLE STYLE MINIMALIST FOOTER -->
     <!-- ================================================================= -->
-    <footer class="bg-burgundy text-white pt-5 pb-4 border-top" style="border-color: #C5A059 !important;">
+    <footer class="border-top py-5" style="background-color: var(--color-surface-neutral); font-size: 12px; color: var(--color-text-secondary);">
         <div class="container">
-            <div class="row g-4 pb-4 border-bottom" style="border-color: rgba(197, 160, 89, 0.3) !important;">
-                <div class="col-lg-5">
-                    <div class="d-flex align-items-center gap-2 mb-3">
-                        <span class="d-inline-flex justify-content-center align-items-center bg-white text-burgundy p-2 border" style="width:34px; height:34px; border-color: #C5A059 !important;">
-                            <i class="fa-solid fa-bus-simple fs-6 text-burgundy"></i>
-                        </span>
-                        <span class="fs-4 fw-bold font-serif text-white">FREE<span class="text-gold">ALLA</span></span>
-                    </div>
-                    <p class="text-light opacity-90 small mb-2">
-                        <em>"Free ride bekandre bere kade hogi guru! Illi seat booking ide, payment compulsory ide!"</em>
-                    </p>
-                    <p class="small text-gold fw-bold mb-0">
-                        ⚡ FICTIONAL EDUCATIONAL PARODY BRAND &bull; ZERO FREE TICKETS
-                    </p>
-                </div>
+            <!-- Disclaimer Notes (Apple Store Fine Print) -->
+            <div class="pb-4 mb-4 border-bottom">
+                <p class="mb-2">
+                    * <strong>Educational Parody Disclosure</strong>: FREEALLA is a fictional student mini-project developed for academic evaluation in Computer Science & Engineering (Java Object-Oriented Programming). It is a parody brand emphasizing strictly paid bus tickets. It has no connection with, and does not represent, any state road transport corporation or government free travel schemes. All monetary transactions are purely simulated.
+                </p>
+                <p class="mb-0">
+                    ** Silk Board ETA calibrator is an academic algorithm accounting for peak Bengaluru vehicular congestion.
+                </p>
+            </div>
 
-                <div class="col-lg-2 col-6">
-                    <h6 class="fw-bold mb-3 text-gold micro-label">QUICK LINKS</h6>
-                    <ul class="list-unstyled small text-light opacity-75 d-flex flex-column gap-2 mb-0">
-                        <li><a href="/" class="text-reset text-decoration-none hover-gold">Home</a></li>
-                        <li><a href="/search" class="text-reset text-decoration-none hover-gold">Search Buses</a></li>
-                        <li><a href="/my-bookings" class="text-reset text-decoration-none hover-gold">My Bookings</a></li>
-                        <li><a href="/admin" class="text-reset text-decoration-none hover-gold">Admin Portal</a></li>
+            <!-- Footer Columns -->
+            <div class="row g-4 pb-4 border-bottom">
+                <div class="col-md-3 col-6">
+                    <h6 class="fw-bold text-dark mb-2" style="font-size: 13px;">Explore Routes</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                        <li><a href="javascript:void(0)" onclick="quickSearch('Bengaluru','Mysuru')" class="text-decoration-none text-muted">Bengaluru to Mysuru</a></li>
+                        <li><a href="javascript:void(0)" onclick="quickSearch('Bengaluru','Mangaluru')" class="text-decoration-none text-muted">Bengaluru to Mangaluru</a></li>
+                        <li><a href="javascript:void(0)" onclick="quickSearch('Bengaluru','Hubballi')" class="text-decoration-none text-muted">Bengaluru to Hubballi</a></li>
+                        <li><a href="javascript:void(0)" onclick="quickSearch('Bengaluru','Belagavi')" class="text-decoration-none text-muted">Bengaluru to Belagavi</a></li>
                     </ul>
                 </div>
 
-                <div class="col-lg-2 col-6">
-                    <h6 class="fw-bold mb-3 text-gold micro-label">MAJOR HUBS</h6>
-                    <ul class="list-unstyled small text-light opacity-75 d-flex flex-column gap-2 mb-0">
-                        <li><a href="javascript:void(0)" onclick="quickSearch('Bengaluru','Mysuru')" class="text-reset text-decoration-none">Bengaluru ➔ Mysuru</a></li>
-                        <li><a href="javascript:void(0)" onclick="quickSearch('Bengaluru','Mangaluru')" class="text-reset text-decoration-none">Bengaluru ➔ Mangaluru</a></li>
-                        <li><a href="javascript:void(0)" onclick="quickSearch('Bengaluru','Hubballi')" class="text-reset text-decoration-none">Bengaluru ➔ Hubballi</a></li>
-                        <li><a href="javascript:void(0)" onclick="quickSearch('Bengaluru','Belagavi')" class="text-reset text-decoration-none">Bengaluru ➔ Belagavi</a></li>
+                <div class="col-md-3 col-6">
+                    <h6 class="fw-bold text-dark mb-2" style="font-size: 13px;">Account & Booking</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                        <li><a href="/my-bookings" class="text-decoration-none text-muted">Manage Bookings</a></li>
+                        <li><a href="javascript:void(0)" onclick="openLoginModal()" class="text-decoration-none text-muted">Sign In</a></li>
+                        <li><a href="javascript:void(0)" onclick="openRegisterModal()" class="text-decoration-none text-muted">Create Account</a></li>
+                        <li><a href="/admin" class="text-decoration-none text-muted">Admin Dashboard</a></li>
                     </ul>
                 </div>
 
-                <div class="col-lg-3">
-                    <h6 class="fw-bold mb-3 text-gold micro-label">COLLEGE OOPS PROJECT</h6>
-                    <p class="small text-light opacity-75 mb-2">Coursework: <strong>Java OOPS Mini Project</strong></p>
-                    <p class="small text-light opacity-75 mb-2">Tech: <strong>Java 17, Spring Boot 3, REST APIs, Tailwind/CSS</strong></p>
-                    <div class="d-flex gap-1 mt-3 flex-wrap">
-                        <span class="badge bg-dark text-gold border" style="border-color:#C5A059 !important;">Encapsulation</span>
-                        <span class="badge bg-dark text-gold border" style="border-color:#C5A059 !important;">Inheritance</span>
-                        <span class="badge bg-dark text-gold border" style="border-color:#C5A059 !important;">Polymorphism</span>
-                        <span class="badge bg-dark text-gold border" style="border-color:#C5A059 !important;">Abstraction</span>
+                <div class="col-md-3 col-6">
+                    <h6 class="fw-bold text-dark mb-2" style="font-size: 13px;">Payment Simulation</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                        <li><span class="text-muted"><i class="fa-brands fa-google-pay text-primary me-1"></i> Google Pay UPI</span></li>
+                        <li><span class="text-muted"><i class="fa-solid fa-wallet text-info me-1"></i> PhonePe UPI</span></li>
+                        <li><span class="text-muted"><i class="fa-solid fa-money-bill-wave text-primary me-1"></i> Paytm QR</span></li>
+                        <li><span class="text-muted"><i class="fa-solid fa-building-columns text-success me-1"></i> BHIM NPCI</span></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <h6 class="fw-bold text-dark mb-2" style="font-size: 13px;">College Mini Project</h6>
+                    <p class="mb-1"><strong>Course:</strong> CSE Java OOPS</p>
+                    <p class="mb-1"><strong>Stack:</strong> Java 17, Spring Boot 3, MySQL</p>
+                    <div class="d-flex gap-1 mt-2 flex-wrap">
+                        <span class="badge badge-apple-neutral">Encapsulation</span>
+                        <span class="badge badge-apple-neutral">Inheritance</span>
+                        <span class="badge badge-apple-neutral">Polymorphism</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Payment Simulation Banner -->
-            <div class="d-flex flex-wrap justify-content-between align-items-center py-3 border-bottom small" style="border-color: rgba(197, 160, 89, 0.3) !important;">
-                <span class="text-light opacity-75 micro-label"><i class="fa-solid fa-lock text-gold me-1"></i> SIMULATED UPI GATEWAY PARTNERS (NO REAL PAYMENTS):</span>
-                <div class="d-flex flex-wrap gap-2 align-items-center">
-                    <span class="badge bg-white text-dark px-2 py-1"><i class="fa-brands fa-google-pay text-primary"></i> GPay</span>
-                    <span class="badge bg-white text-dark px-2 py-1"><i class="fa-solid fa-wallet text-primary"></i> PhonePe</span>
-                    <span class="badge bg-white text-dark px-2 py-1"><i class="fa-solid fa-money-bill-wave text-info"></i> Paytm</span>
-                    <span class="badge bg-white text-dark px-2 py-1"><i class="fa-solid fa-building-columns text-success"></i> BHIM UPI</span>
-                    <span class="badge bg-white text-dark px-2 py-1">RuPay</span>
+            <!-- Bottom Line -->
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-3 small text-muted">
+                <p class="mb-2 mb-md-0">
+                    Copyright &copy; 2026 FREEALLA Inc. Built for CSE OOPS Mini-Project. All rights reserved.
+                </p>
+                <div class="d-flex gap-3">
+                    <span class="text-muted">India (English)</span>
+                    <span class="text-muted">&bull;</span>
+                    <span class="text-muted">Illi Free Alla Guru!</span>
                 </div>
-            </div>
-
-            <!-- Mandatory Parody Disclaimer -->
-            <div class="pt-4 small text-light opacity-75 text-center">
-                <p class="mb-1 fw-bold text-gold">DISCLAIMER & PARODY DISCLOSURE:</p>
-                <p class="mb-2" style="font-size: 0.75rem; max-width: 850px; margin: 0 auto;">
-                    FREEALLA is an educational college mini-project created solely for academic evaluation in Object-Oriented Software Engineering. It is a lighthearted parody brand emphasizing that tickets on this platform are strictly paid. It does not represent, imitate, or imply any real-world government transport corporation or state free-travel policies. All monetary transactions are purely simulated.
-                </p>
-                <p class="mb-0 text-white-50" style="font-size: 0.7rem;">
-                    &copy; 2026 FREEALLA Engineering Team &bull; Second-Year CSE OOPS Mini-Project
-                </p>
             </div>
         </div>
     </footer>
 
     <!-- ================================================================= -->
-    <!-- AUTH MODALS (Preserved for app.js integration) -->
+    <!-- AUTH MODALS (Apple Rounded Cards) -->
     <!-- ================================================================= -->
     <!-- LOGIN MODAL -->
     <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border p-4 bg-white" style="border-color: #8B1E2D !important;">
+            <div class="modal-content p-4" style="border-radius: var(--radius-sm) !important; border: 1px solid var(--border-color);">
                 <div class="modal-header border-0 pb-0">
                     <div>
-                        <h4 class="fw-bold font-serif mb-1 text-burgundy">Sign In to FREEALLA</h4>
-                        <p class="text-muted small mb-0 micro-label">ENTER YOUR DETAILS TO ACCESS BOARDING PASSES</p>
+                        <h4 class="fw-bold mb-1">Sign In to FREEALLA</h4>
+                        <p class="text-muted small mb-0">Access your verified digital boarding passes</p>
                     </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body pt-3">
                     <form onsubmit="handleLoginSubmit(event)">
                         <div class="mb-3">
-                            <label class="form-label small fw-bold micro-label">Email Address</label>
+                            <label class="form-label small fw-semibold text-muted">Email Address</label>
                             <input type="email" id="loginEmail" class="form-control" placeholder="user@busora.com" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label small fw-bold micro-label">Password</label>
+                            <label class="form-label small fw-semibold text-muted">Password</label>
                             <input type="password" id="loginPassword" class="form-control" placeholder="user123" required>
                         </div>
                         <div class="d-flex justify-content-between align-items-center mb-3">
@@ -496,12 +476,12 @@
                             </div>
                             <span class="small text-muted">Demo: user123</span>
                         </div>
-                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow mb-3">
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mb-3">
                             Sign In
                         </button>
                     </form>
                     <p class="text-center small text-muted mb-0">
-                        Don't have an account? <a href="javascript:void(0)" onclick="bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide(); openRegisterModal();" class="text-burgundy fw-bold text-decoration-none">Sign Up</a>
+                        Don't have an account? <a href="javascript:void(0)" onclick="bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide(); openRegisterModal();" class="text-apple-blue fw-semibold text-decoration-none">Sign Up</a>
                     </p>
                 </div>
             </div>
@@ -511,40 +491,40 @@
     <!-- REGISTER MODAL -->
     <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border p-4 bg-white" style="border-color: #8B1E2D !important;">
+            <div class="modal-content p-4" style="border-radius: var(--radius-sm) !important; border: 1px solid var(--border-color);">
                 <div class="modal-header border-0 pb-0">
                     <div>
-                        <h4 class="fw-bold font-serif mb-1 text-burgundy">Create Account</h4>
-                        <p class="text-muted small mb-0 micro-label">JOIN FREEALLA TO BOOK SEATS WITH CONFIRMATION</p>
+                        <h4 class="fw-bold mb-1">Create Account</h4>
+                        <p class="text-muted small mb-0">Join FREEALLA for guaranteed seat bookings</p>
                     </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body pt-3">
                     <form onsubmit="handleRegisterSubmit(event)">
                         <div class="mb-3">
-                            <label class="form-label small fw-bold micro-label">Full Name</label>
+                            <label class="form-label small fw-semibold text-muted">Full Name</label>
                             <input type="text" id="regName" class="form-control" placeholder="e.g. Chethan Kumar" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label small fw-bold micro-label">Email Address</label>
+                            <label class="form-label small fw-semibold text-muted">Email Address</label>
                             <input type="email" id="regEmail" class="form-control" placeholder="e.g. chethan@example.com" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label small fw-bold micro-label">Mobile Phone</label>
+                            <label class="form-label small fw-semibold text-muted">Mobile Phone</label>
                             <input type="tel" id="regPhone" class="form-control" placeholder="+91 9845012345" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label small fw-bold micro-label">Password</label>
+                            <label class="form-label small fw-semibold text-muted">Password</label>
                             <input type="password" id="regPassword" class="form-control" placeholder="At least 6 characters" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label small fw-bold micro-label">Account Role</label>
+                            <label class="form-label small fw-semibold text-muted">Account Role</label>
                             <select id="regRole" class="form-select">
                                 <option value="USER" selected>Passenger (User)</option>
                                 <option value="ADMIN">Fleet Administrator (Admin)</option>
                             </select>
                         </div>
-                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow mb-3">
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mb-3">
                             Create Account
                         </button>
                     </form>
@@ -561,7 +541,6 @@
     <!-- Page Specific Logic -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Set default date to tomorrow
             const tomorrow = new Date();
             tomorrow.setDate(tomorrow.getDate() + 1);
             const dateInput = document.getElementById('searchDate');

@@ -1,504 +1,552 @@
 ﻿/* ===================================================================
-   FREEALLA - SMART BUS RESERVATION SYSTEM (KARNATAKA PARODY EDITION)
-   Design System: Stitch Ivory, Royal Burgundy & Champagne Gold
-   Geometry: Architectural 0px Border-Radius Everywhere
-   Typography: Playfair Display (Headings) & Raleway (Body)
+   FREEALLA - APPLE (IN) DESIGN SYSTEM SPECIFICATION
+   Product: Apple Store E-Commerce Experience for Bus Travel
+   Tokens: SF Pro, #F5F5F7 Canvas, #0066CC Apple Blue, #1D1D1F Obsidian,
+           Pill Buttons (980px), Rounded Cards (28px), Hairline #D2D2D7
    =================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
-
 :root {
-  /* Stitch Design Tokens */
-  --color-canvas: #FAFAF7;          /* Luxury Ivory canvas */
-  --color-primary: #8B1E2D;         /* Royal Burgundy */
-  --color-primary-hover: #731824;   /* Deep Burgundy */
-  --color-primary-light: #FDF2F4;   /* Soft Rose Tint */
-  --color-accent: #C5A059;          /* Champagne Gold */
-  --color-accent-hover: #B38E46;    /* Dark Gold */
-  --color-accent-light: #FDF9F0;    /* Soft Gold Tint */
-  --color-obsidian: #0A0A0A;        /* Deep Obsidian Text */
-  --color-border: #E5E0D8;          /* Crisp Hairline Border */
-  --color-muted: #666660;           /* Slate Muted */
+  /* Apple (IN) Extracted Color Tokens */
+  --color-canvas: #F5F5F7;          /* color-9: Apple Background Canvas */
+  --color-surface-ice: #ADD8FF;     /* color-7: Light Ice Blue Surface */
+  --color-surface-neutral: #E8E8ED; /* color-8: Neutral Grey Surface */
+  --color-card: #FFFFFF;            /* color-10: Pure White Card Surface */
+  --color-text-primary: #1D1D1F;    /* color-1: Apple Primary Charcoal Text */
+  --color-text-secondary: #6E6E73;  /* color-4: Apple Secondary Muted Grey */
+  --color-accent-blue: #0066CC;     /* color-2: Apple Primary Blue CTA */
+  --color-accent-blue-hover: #0077ED;
+  --color-accent-amber: #B64400;    /* color-3: Deep Amber Accent */
+  --color-accent-orange: #FF791B;   /* color-5: Vibrant Orange Accent */
+  --color-border: #D2D2D7;          /* color-6: Apple Hairline Border */
+  --color-white: #FFFFFF;           /* color-10: Text Light / Surface */
 
+  /* Semantic Aliases */
   --bg-page: var(--color-canvas);
-  --bg-card: #FFFFFF;
-  --text-main: var(--color-obsidian);
-  --text-muted: var(--color-muted);
+  --bg-card: var(--color-card);
+  --text-main: var(--color-text-primary);
+  --text-muted: var(--color-text-secondary);
   --border-color: var(--color-border);
 
-  /* Legacy Mapping for Components */
-  --primary-navy: var(--color-primary);
-  --primary-blue: var(--color-primary);
-  --primary-accent: var(--color-accent);
-  --secondary-orange: var(--color-primary);
-  --secondary-orange-hover: var(--color-primary-hover);
-  --secondary-orange-light: var(--color-primary-light);
+  /* Legacy Component Aliases */
+  --primary-navy: var(--color-text-primary);
+  --primary-blue: var(--color-accent-blue);
+  --primary-accent: var(--color-accent-blue);
+  --secondary-orange: var(--color-accent-blue);
+  --secondary-orange-hover: var(--color-accent-blue-hover);
+  --secondary-orange-light: var(--color-surface-ice);
 
-  /* Interactive Seat Map Status */
-  --seat-available: #10B981;        /* Emerald Green */
-  --seat-selected: #C5A059;         /* Champagne Gold */
-  --seat-booked: #94A3B8;           /* Slate Grey */
-  --seat-ladies: #EC4899;           /* Soft Pink */
+  /* Apple Shapes & Radii */
+  --radius-sm: 28px;
+  --radius-md: 36px;
+  --radius-pill: 980px;
+  --radius-seat: 12px;
 
-  /* Architectural Shadows */
-  --shadow-sm: 0 1px 2px 0 rgb(10 10 10 / 0.04);
-  --shadow-md: 0 4px 6px -1px rgb(10 10 10 / 0.06);
-  --shadow-lg: 0 10px 20px -3px rgb(10 10 10 / 0.08);
-  --shadow-xl: 0 20px 30px -5px rgb(10 10 10 / 0.12);
-  --radius-card: 0px !important;
+  /* Elevation */
+  --shadow-sm: rgba(0, 0, 0, 0) 0px 0px 0px 1px inset;
+  --shadow-md: rgba(0, 0, 0, 0.04) 0px 2px 8px 0px;
+  --shadow-lg: rgba(0, 0, 0, 0.08) 2px 4px 16px 0px;
+  --shadow-xl: rgba(0, 0, 0, 0.12) 0px 8px 30px 0px;
+
+  /* Interactive Seat States */
+  --seat-available-bg: #FFFFFF;
+  --seat-available-border: var(--color-border);
+  --seat-available-text: var(--color-text-primary);
+  --seat-selected-bg: var(--color-accent-blue);
+  --seat-selected-text: #FFFFFF;
+  --seat-booked-bg: #E8E8ED;
+  --seat-booked-text: #8E8E93;
+  --seat-ladies-bg: #FFF0F5;
+  --seat-ladies-border: #FF2D55;
+  --seat-ladies-text: #FF2D55;
 }
 
-/* Dark Mode Theme */
+/* Apple Dark Mode Theme */
 [data-theme="dark"] {
-  --color-canvas: #0E0D0D;
-  --color-border: #2A2724;
-  --color-obsidian: #F5F5F0;
-  --color-muted: #A3A199;
-  --bg-page: #0E0D0D;
-  --bg-card: #181716;
-  --text-main: #F5F5F0;
-  --text-muted: #A3A199;
-  --border-color: #2A2724;
-  --seat-booked: #3D3A37;
+  --color-canvas: #000000;
+  --color-surface-ice: #1C3854;
+  --color-surface-neutral: #1C1C1E;
+  --color-card: #1D1D1F;
+  --color-text-primary: #F5F5F7;
+  --color-text-secondary: #86868B;
+  --color-accent-blue: #2997FF;
+  --color-accent-blue-hover: #47A3FF;
+  --color-accent-amber: #FF9F0A;
+  --color-accent-orange: #FF791B;
+  --color-border: #38383A;
+
+  --bg-page: #000000;
+  --bg-card: #1D1D1F;
+  --text-main: #F5F5F7;
+  --text-muted: #86868B;
+  --border-color: #38383A;
+
+  --seat-available-bg: #1D1D1F;
+  --seat-available-border: #424245;
+  --seat-available-text: #F5F5F7;
+  --seat-booked-bg: #2C2C2E;
+  --seat-booked-text: #636366;
 }
 
 /* ===================================================================
-   STRICT 0PX BORDER RADIUS EVERYWHERE (ARCHITECTURAL LUXURY)
+   BASE TYPOGRAPHY & BODY (SF PRO STACK)
    =================================================================== */
-*, *::before, *::after,
-.btn, .card, .form-control, .form-select, .input-group-text,
-.badge, .modal-content, .dropdown-menu, .alert, .nav-pills .nav-link,
-.seat, .bus-chassis, .ticket-container, .toast, .floating-search-card,
-.avatar-circle, .legend-color-box, .ticket-qr-box {
-  border-radius: 0 !important;
-}
 
-* {
+*, *::before, *::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
-  font-family: 'Raleway', system-ui, -apple-system, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   background-color: var(--bg-page);
   color: var(--text-main);
-  line-height: 1.6;
+  line-height: 1.47059;
+  font-size: 15px;
+  letter-spacing: -0.022em;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s cubic-bezier(0, 0, 0.5, 1), color 0.3s cubic-bezier(0, 0, 0.5, 1);
 }
 
-/* Headings in Editorial Playfair Display with Iron-Clad High Contrast */
+/* Apple SF Pro Display Headings */
 h1, h2, h3, h4, h5, h6,
-.font-serif, .display-1, .display-2, .display-3, .display-4,
-.navbar-brand, .hero-title, .brand-text {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 700;
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6,
+.navbar-brand, .hero-title {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-main) !important;
+}
+
+/* Micro Typography Scale */
+.text-xs { font-size: 11px !important; }
+.text-sm, .micro-label { font-size: 12px !important; font-weight: 500; }
+.text-base { font-size: 15px !important; }
+.text-lg { font-size: 17px !important; }
+.text-xl { font-size: 21px !important; }
+.text-2xl { font-size: 28px !important; }
+.text-3xl { font-size: 40px !important; }
+.text-4xl { font-size: 56px !important; }
+
+/* Micro Labels */
+.form-label, .badge, .micro-label, thead th {
   letter-spacing: -0.01em;
-  color: var(--text-main) !important;
-  opacity: 1 !important;
+  font-weight: 600;
 }
 
-/* Ensure text-main helper class */
-.text-main {
-  color: var(--text-main) !important;
-  opacity: 1 !important;
-}
-
-/* Explicit high-contrast rules for Light Mode */
-body:not([data-theme="dark"]) .card,
-body:not([data-theme="dark"]) .bg-card,
-body:not([data-theme="dark"]) .bg-white {
-  background-color: #FFFFFF !important;
-  color: #0A0A0A !important;
-  border-color: #E5E0D8 !important;
-}
-
-body:not([data-theme="dark"]) h1,
-body:not([data-theme="dark"]) h2,
-body:not([data-theme="dark"]) h3,
-body:not([data-theme="dark"]) h4,
-body:not([data-theme="dark"]) h5,
-body:not([data-theme="dark"]) h6,
-body:not([data-theme="dark"]) .card h1,
-body:not([data-theme="dark"]) .card h2,
-body:not([data-theme="dark"]) .card h3,
-body:not([data-theme="dark"]) .card h4,
-body:not([data-theme="dark"]) .card h5,
-body:not([data-theme="dark"]) .card h6 {
-  color: #0A0A0A !important;
-  opacity: 1 !important;
-}
-
-/* Explicit high-contrast rules for Dark Mode */
-[data-theme="dark"] .bg-white,
-[data-theme="dark"] .card.bg-white,
-[data-theme="dark"] .card {
-  background-color: #181716 !important;
-  color: #F5F5F0 !important;
-  border-color: #2E2B27 !important;
-}
-
-[data-theme="dark"] .bg-light {
-  background-color: #242220 !important;
-  color: #F5F5F0 !important;
-  border-color: #383530 !important;
-}
-
-[data-theme="dark"] h1,
-[data-theme="dark"] h2,
-[data-theme="dark"] h3,
-[data-theme="dark"] h4,
-[data-theme="dark"] h5,
-[data-theme="dark"] h6,
-[data-theme="dark"] .card h1,
-[data-theme="dark"] .card h2,
-[data-theme="dark"] .card h3,
-[data-theme="dark"] .card h4,
-[data-theme="dark"] .card h5,
-[data-theme="dark"] .card h6 {
-  color: #F5F5F0 !important;
-  opacity: 1 !important;
-}
-
-/* Uppercase Letter-Spaced Micro Labels */
-.form-label, .badge, .micro-label, .tracking-wider, thead th {
-  text-transform: uppercase !important;
-  letter-spacing: 0.08em !important;
-  font-size: 0.725rem !important;
-  font-weight: 700 !important;
-}
-
-/* Hairline borders */
-.border, .border-top, .border-bottom, .border-start, .border-end,
-.card, .table, .modal-content, .dropdown-menu {
+/* Hairline Borders */
+.border, .border-top, .border-bottom, .border-start, .border-end {
   border-color: var(--border-color) !important;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-page);
 }
 ::-webkit-scrollbar-thumb {
-  background: #C5A059;
+  background: #C7C7CC;
+  border-radius: 980px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8B1E2D;
+  background: #8E8E93;
 }
 
 /* ===================================================================
-   BRAND ACCENTS, BUTTONS & GRADIENTS
+   APPLE FROSTED GLASS NAVBAR
    =================================================================== */
 
-.brand-gradient {
-  background: linear-gradient(135deg, #3D0912 0%, #8B1E2D 55%, #0A0A0A 100%) !important;
+.navbar {
+  background-color: rgba(245, 245, 247, 0.82) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-bottom: 1px solid rgba(210, 210, 215, 0.7) !important;
+  transition: background-color 0.3s ease;
 }
 
-.brand-gradient-orange, .btn-primary {
-  background: #8B1E2D !important;
-  border: 1px solid #8B1E2D !important;
-  color: #FAFAF7 !important;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 700;
-  padding: 0.75rem 1.5rem;
-  transition: all 0.2s ease;
+[data-theme="dark"] .navbar {
+  background-color: rgba(0, 0, 0, 0.8) !important;
+  border-bottom: 1px solid rgba(56, 56, 58, 0.7) !important;
 }
 
-.brand-gradient-orange:hover, .btn-primary:hover {
-  background: #731824 !important;
-  border-color: #C5A059 !important;
+.navbar-brand {
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  color: var(--text-main) !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar .nav-link {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--color-text-secondary) !important;
+  padding: 6px 14px !important;
+  border-radius: var(--radius-pill);
+  transition: all 0.2s cubic-bezier(0, 0, 0.5, 1);
+}
+
+.navbar .nav-link:hover, .navbar .nav-link.active {
+  color: var(--text-main) !important;
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="dark"] .navbar .nav-link:hover,
+[data-theme="dark"] .navbar .nav-link.active {
   color: #FFFFFF !important;
-  box-shadow: 0 4px 14px rgba(139, 30, 45, 0.3) !important;
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
-.btn-accent, .btn-gold {
-  background: #C5A059 !important;
-  border: 1px solid #C5A059 !important;
-  color: #0A0A0A !important;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 700;
+/* ===================================================================
+   APPLE PILL BUTTONS (radius: 980px)
+   =================================================================== */
+
+.btn {
+  border-radius: var(--radius-pill) !important;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 18px;
+  letter-spacing: -0.01em;
+  transition: all 0.2s cubic-bezier(0, 0, 0.5, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 
-.btn-accent:hover, .btn-gold:hover {
-  background: #B38E46 !important;
+/* Primary Apple Blue Button */
+.btn-primary, .brand-gradient-orange {
+  background-color: var(--color-accent-blue) !important;
+  border: 1px solid var(--color-accent-blue) !important;
   color: #FFFFFF !important;
+  box-shadow: none !important;
 }
 
+.btn-primary:hover, .brand-gradient-orange:hover {
+  background-color: var(--color-accent-blue-hover) !important;
+  border-color: var(--color-accent-blue-hover) !important;
+  color: #FFFFFF !important;
+  transform: scale(1.02);
+}
+
+.btn-primary:active, .brand-gradient-orange:active {
+  transform: scale(0.98);
+}
+
+/* Secondary Button (Neutral Surface Pill) */
+.btn-secondary, .btn-light {
+  background-color: var(--color-surface-neutral) !important;
+  border: 1px solid transparent !important;
+  color: var(--text-main) !important;
+}
+
+.btn-secondary:hover, .btn-light:hover {
+  background-color: #DCDCE2 !important;
+  color: var(--text-main) !important;
+}
+
+/* Outline Pill Button */
 .btn-outline-primary {
-  color: #8B1E2D !important;
-  border-color: #8B1E2D !important;
-  background: transparent !important;
+  background-color: transparent !important;
+  border: 1px solid var(--color-accent-blue) !important;
+  color: var(--color-accent-blue) !important;
 }
+
 .btn-outline-primary:hover {
-  background: #8B1E2D !important;
-  color: #FAFAF7 !important;
+  background-color: var(--color-accent-blue) !important;
+  color: #FFFFFF !important;
 }
 
-.text-gradient-orange, .text-gold {
-  color: #C5A059 !important;
-  -webkit-text-fill-color: #C5A059 !important;
-  background: none !important;
+.btn-outline-secondary {
+  background-color: transparent !important;
+  border: 1px solid var(--color-border) !important;
+  color: var(--text-main) !important;
 }
 
-.text-burgundy {
-  color: #8B1E2D !important;
+.btn-outline-secondary:hover {
+  background-color: var(--color-surface-neutral) !important;
+  color: var(--text-main) !important;
 }
 
-.bg-burgundy {
-  background-color: #8B1E2D !important;
-  color: #FAFAF7 !important;
+/* Pill Badges */
+.badge {
+  border-radius: var(--radius-pill) !important;
+  padding: 5px 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
 }
 
-.bg-gold {
-  background-color: #C5A059 !important;
-  color: #0A0A0A !important;
+.badge-apple-blue {
+  background-color: var(--color-surface-ice) !important;
+  color: var(--color-accent-blue) !important;
 }
 
-.bg-ivory {
-  background-color: #FAFAF7 !important;
+.badge-apple-orange {
+  background-color: #FFF2E8 !important;
+  color: var(--color-accent-amber) !important;
+}
+
+.badge-apple-neutral {
+  background-color: var(--color-surface-neutral) !important;
+  color: var(--text-main) !important;
 }
 
 /* ===================================================================
-   HERO SECTION & SEARCH CARD
+   APPLE ROUNDED PRODUCT CARDS (radius: 28px)
    =================================================================== */
 
-.hero-wrapper {
-  position: relative;
-  background: linear-gradient(135deg, #3D0912 0%, #8B1E2D 55%, #0A0A0A 100%) !important;
-  color: #FAFAF7 !important;
-  padding: 4.5rem 1.5rem 6.5rem 1.5rem;
-  overflow: hidden;
-  border-bottom: 3px solid #C5A059;
-}
-
-.hero-pattern {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  opacity: 0.05;
-  background-image: radial-gradient(#C5A059 1px, transparent 1px);
-  background-size: 28px 28px;
-  pointer-events: none;
-}
-
-.floating-search-card {
-  margin-top: -3.5rem;
-  position: relative;
-  z-index: 10;
-  background: #FFFFFF;
-  border: 1px solid var(--border-color);
-  box-shadow: 0 15px 35px -5px rgba(10, 10, 10, 0.08);
-  padding: 2rem;
-}
-[data-theme="dark"] .floating-search-card {
-  background: #181716;
-  border-color: #2A2724;
-}
-
-/* Luxury Cards */
-.card {
-  background-color: var(--bg-card);
+.card, .floating-search-card {
+  border-radius: var(--radius-sm) !important;
+  background-color: var(--bg-card) !important;
   border: 1px solid var(--border-color) !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.3s cubic-bezier(0, 0, 0.5, 1), box-shadow 0.3s cubic-bezier(0, 0, 0.5, 1), border-color 0.3s ease;
 }
 
 .card:hover {
-  border-color: #C5A059 !important;
-  box-shadow: 0 10px 25px -5px rgba(10, 10, 10, 0.06);
+  box-shadow: var(--shadow-lg);
+  transform: scale(1.006);
+  border-color: #C0C0C6 !important;
 }
 
-/* Input Fields */
-.form-control, .form-select, .input-group-text {
+[data-theme="dark"] .card:hover {
+  border-color: #555558 !important;
+}
+
+/* Form Controls & Inputs */
+.form-control, .form-select {
+  border-radius: 14px !important;
   border: 1px solid var(--border-color);
   background-color: #FFFFFF;
   color: var(--text-main);
-  padding: 0.75rem 1rem;
+  padding: 10px 16px;
+  font-size: 15px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 [data-theme="dark"] .form-control,
-[data-theme="dark"] .form-select,
-[data-theme="dark"] .input-group-text {
-  background-color: #181716;
-  border-color: #2A2724;
-  color: #F5F5F0;
+[data-theme="dark"] .form-select {
+  background-color: #1C1C1E;
+  color: #F5F5F7;
+  border-color: #38383A;
 }
 
 .form-control:focus, .form-select:focus {
-  border-color: #8B1E2D !important;
-  box-shadow: 0 0 0 1px #8B1E2D !important;
+  border-color: var(--color-accent-blue) !important;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.25) !important;
+  outline: none;
+}
+
+.input-group-text {
+  border-radius: 14px !important;
+  background-color: #FFFFFF;
+  border-color: var(--border-color);
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .input-group-text {
+  background-color: #1C1C1E;
+  border-color: #38383A;
+  color: #86868B;
 }
 
 /* ===================================================================
-   BUS SEAT MAP
+   HERO SECTION (Apple Keynote Product Showcase)
+   =================================================================== */
+
+.hero-wrapper {
+  background-color: var(--color-canvas) !important;
+  color: var(--text-main) !important;
+  padding: 4.5rem 1.5rem 5.5rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-neutral);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--text-main) !important;
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  font-size: clamp(16px, 2.5vw, 21px);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-muted) !important;
+  max-width: 680px;
+  margin: 0 auto 1.5rem auto;
+}
+
+.text-apple-blue {
+  color: var(--color-accent-blue) !important;
+}
+
+.text-apple-orange {
+  color: var(--color-accent-orange) !important;
+}
+
+/* Floating Search Widget (Apple Pill Style) */
+.floating-search-card {
+  margin-top: -3rem;
+  position: relative;
+  z-index: 10;
+  padding: 1.75rem 2rem;
+  border-radius: var(--radius-sm) !important;
+  background-color: var(--bg-card) !important;
+  box-shadow: var(--shadow-xl);
+}
+
+/* ===================================================================
+   BUS SEAT MAP (Apple Rounded Chassis & Seats)
    =================================================================== */
 
 .bus-chassis {
-  background: var(--bg-card);
-  border: 2px solid var(--border-color);
-  padding: 1.75rem;
-  max-width: 460px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm) !important;
+  padding: 2rem;
+  max-width: 440px;
   margin: 0 auto;
-  position: relative;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-lg);
 }
 
 .bus-front-indicator {
-  background: #FAFAF7;
-  border: 1px solid var(--border-color);
-  padding: 0.5rem 1rem;
+  background-color: var(--color-surface-neutral);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
   text-align: center;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--text-muted);
   margin-bottom: 1.5rem;
-}
-[data-theme="dark"] .bus-front-indicator {
-  background: #181716;
+  letter-spacing: -0.01em;
 }
 
 .seat {
   width: 44px;
   height: 44px;
+  border-radius: var(--radius-seat) !important;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1px solid var(--border-color);
+  transition: all 0.2s cubic-bezier(0, 0, 0.5, 1);
+  border: 1px solid var(--seat-available-border);
+  background-color: var(--seat-available-bg);
+  color: var(--seat-available-text);
   user-select: none;
-  position: relative;
 }
 
 .seat-sleeper {
   width: 48px;
-  height: 76px;
+  height: 74px;
+  border-radius: var(--radius-seat) !important;
 }
 
-/* Seat States */
-.seat-available {
-  background-color: #ECFDF5;
-  color: #065F46;
-  border-color: #10B981;
-}
 .seat-available:hover {
-  background-color: #D1FAE5;
-  transform: translateY(-2px);
-  border-color: #059669;
+  background-color: var(--color-surface-ice);
+  border-color: var(--color-accent-blue);
+  color: var(--color-accent-blue);
+  transform: scale(1.08);
 }
 
 .seat-selected {
-  background-color: #8B1E2D !important;
-  color: #FAFAF7 !important;
-  border-color: #C5A059 !important;
-  box-shadow: 0 4px 10px rgba(139, 30, 45, 0.4);
-  transform: translateY(-2px);
+  background-color: var(--color-accent-blue) !important;
+  border-color: var(--color-accent-blue) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.35);
+  transform: scale(1.06);
 }
 
 .seat-booked {
-  background-color: #F1F0EC;
-  color: #A3A199;
-  border-color: #E5E0D8;
+  background-color: var(--seat-booked-bg) !important;
+  border-color: var(--border-color) !important;
+  color: var(--seat-booked-text) !important;
   cursor: not-allowed;
   pointer-events: none;
 }
-[data-theme="dark"] .seat-booked {
-  background-color: #242220;
-  color: #666660;
-  border-color: #33312E;
-}
 
 .seat-ladies {
-  background-color: #FDF2F8;
-  color: #9D174D;
-  border-color: #EC4899;
-}
-
-/* Legend */
-.legend-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.legend-color-box {
-  width: 16px;
-  height: 16px;
-  border: 1px solid var(--border-color);
+  background-color: var(--seat-ladies-bg) !important;
+  border-color: var(--seat-ladies-border) !important;
+  color: var(--seat-ladies-text) !important;
 }
 
 /* ===================================================================
-   E-TICKET BOARDING PASS
+   E-TICKET BOARDING PASS (Apple Wallet Card Aesthetic)
    =================================================================== */
 
 .ticket-container {
-  max-width: 820px;
+  max-width: 780px;
   margin: 2rem auto;
-  background: var(--bg-card);
+  background-color: var(--bg-card);
+  border-radius: var(--radius-sm) !important;
+  border: 1px solid var(--border-color);
   box-shadow: var(--shadow-xl);
   overflow: hidden;
-  border: 1px solid var(--border-color);
-  position: relative;
 }
 
 .ticket-header {
-  background: linear-gradient(135deg, #3D0912 0%, #8B1E2D 100%);
-  color: #FAFAF7;
-  padding: 2rem;
+  background-color: var(--color-text-primary);
+  color: #FFFFFF;
+  padding: 2rem 2.25rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 2px solid #C5A059;
 }
 
-.ticket-divider-line {
-  width: 100%;
-  border-bottom: 2px dashed var(--border-color);
-  margin: 1.5rem 0;
+[data-theme="dark"] .ticket-header {
+  background-color: #2C2C2E;
 }
 
 .ticket-body {
   padding: 2.25rem;
 }
 
+.ticket-divider-line {
+  width: 100%;
+  border-bottom: 1px dashed var(--border-color);
+  margin: 1.5rem 0;
+}
+
 .ticket-qr-box {
-  border: 2px dashed #C5A059;
-  padding: 0.75rem;
-  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 16px !important;
+  padding: 12px;
+  background-color: #FFFFFF;
   display: inline-block;
+  box-shadow: var(--shadow-sm);
 }
 
-/* Parody Stamp */
-.parody-stamp {
-  border: 2px solid #8B1E2D;
-  color: #8B1E2D;
-  padding: 0.25rem 0.75rem;
-  font-family: 'Playfair Display', serif;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  transform: rotate(-5deg);
-  display: inline-block;
-}
-
-/* Toast Notifications */
+/* Apple Toast Notifications */
 .toast-container {
   position: fixed;
   bottom: 1.5rem;
@@ -506,32 +554,31 @@ body:not([data-theme="dark"]) .card h6 {
   z-index: 9999;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 10px;
 }
 
 .toast {
-  padding: 1rem 1.25rem;
-  color: #FAFAF7;
-  font-weight: 600;
-  border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-lg);
+  padding: 12px 20px;
+  border-radius: var(--radius-pill) !important;
+  background-color: rgba(29, 29, 31, 0.92) !important;
+  backdrop-filter: blur(20px);
+  color: #FFFFFF !important;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow-xl);
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  animation: slideInRight 0.3s ease forwards;
+  gap: 10px;
+  animation: appleSlideUp 0.3s cubic-bezier(0, 0, 0.5, 1) forwards;
 }
 
-.toast-success { background: #065F46; border-color: #10B981; }
-.toast-error { background: #8B1E2D; border-color: #C5A059; }
-.toast-info { background: #0A0A0A; border-color: #C5A059; }
-
-@keyframes slideInRight {
+@keyframes appleSlideUp {
   from {
-    transform: translateX(100%);
+    transform: translateY(20px);
     opacity: 0;
   }
   to {
-    transform: translateX(0);
+    transform: translateY(0);
     opacity: 1;
   }
 }

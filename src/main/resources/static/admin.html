@@ -13,25 +13,33 @@
     <!-- FontAwesome 6 -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <!-- Custom Stylesheet -->
-    <link rel="stylesheet" href="/css/styles.css?v=4">
+    <link rel="stylesheet" href="/css/styles.css?v=5">
 </head>
 <body class="bg-light">
 
-    <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg sticky-top bg-white border-bottom shadow-sm py-2">
+        <!-- NAVBAR (Apple Minimalist Frosted Glass) -->
+    <nav class="navbar navbar-expand-lg sticky-top py-2">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2 fw-extrabold" href="/">
-                <span class="d-inline-flex justify-content-center align-items-center brand-gradient-orange text-white rounded-3 p-2 shadow-sm" style="width:38px; height:38px;">
-                    <i class="fa-solid fa-bus-simple fs-5"></i>
-                </span>
-                <span class="fs-4 fw-bold tracking-tight text-navy" style="color:var(--primary-navy);">FREE<span class="text-gradient-orange">ALLA</span></span>
+            <a class="navbar-brand" href="/">
+                <i class="fa-solid fa-bus-simple text-apple-blue fs-4"></i>
+                <span class="fw-bold tracking-tight ms-1">FREE<span class="text-apple-blue">ALLA</span></span>
             </a>
-            <div class="d-flex align-items-center gap-2 ms-auto">
-                <span class="badge bg-danger rounded-pill px-3 py-2 fw-bold"><i class="fa-solid fa-shield-halved me-1"></i> Admin Portal</span>
-                <button class="btn btn-light rounded-circle p-2 text-muted shadow-sm" onclick="toggleTheme()" title="Toggle Dark/Light Mode" style="width:38px; height:38px;">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
-                <div id="navbar-auth-container" class="d-flex align-items-center gap-2"></div>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#freeallaNav">
+                <i class="fa-solid fa-bars fs-5" style="color: var(--color-text-primary);"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="freeallaNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
+                    <li class="nav-item"><a class="nav-link" href="/"><i class="fa-solid fa-house me-1 opacity-75"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/search"><i class="fa-solid fa-magnifying-glass me-1 opacity-75"></i> Search Buses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/my-bookings"><i class="fa-solid fa-ticket me-1 opacity-75"></i> My Bookings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/admin"><i class="fa-solid fa-shield-halved me-1 text-apple-blue"></i> Admin Portal</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-outline-secondary p-2" onclick="toggleTheme()" title="Toggle Dark/Light Mode" style="width:36px; height:36px; border-radius: 50% !important;">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <div id="navbar-auth-container" class="d-flex align-items-center gap-2"></div>
+                </div>
             </div>
         </div>
     </nav>
