@@ -1,26 +1,27 @@
 ﻿/* ===================================================================
-   FREEALLA - APPLE (IN) DESIGN SYSTEM SPECIFICATION
-   Product: Apple Store E-Commerce Experience for Bus Travel
-   Tokens: SF Pro, #F5F5F7 Canvas, #0066CC Apple Blue, #1D1D1F Obsidian,
-           Pill Buttons (980px), Rounded Cards (28px), Hairline #D2D2D7
+   FREEALLA - AESTHETIC APPLE (IN) DESIGN SYSTEM SPECIFICATION
+   High-End Minimalist E-Commerce Architecture with 100% High-Contrast Visibility
+   Light Mode: Luxury Apple Canvas (#F5F5F7) & Crisp Pure White Cards
+   Dark Mode:  Deep Midnight Obsidian (#0E0E12) & Radiant High-Contrast Typography
    =================================================================== */
 
 :root {
-  /* Apple (IN) Extracted Color Tokens */
-  --color-canvas: #F5F5F7;          /* color-9: Apple Background Canvas */
-  --color-surface-ice: #ADD8FF;     /* color-7: Light Ice Blue Surface */
-  --color-surface-neutral: #E8E8ED; /* color-8: Neutral Grey Surface */
-  --color-card: #FFFFFF;            /* color-10: Pure White Card Surface */
-  --color-text-primary: #1D1D1F;    /* color-1: Apple Primary Charcoal Text */
-  --color-text-secondary: #6E6E73;  /* color-4: Apple Secondary Muted Grey */
-  --color-accent-blue: #0066CC;     /* color-2: Apple Primary Blue CTA */
+  /* Core Aesthetic Palette (Light Mode) */
+  --color-canvas: #F5F5F7;          /* Apple signature ivory/grey canvas */
+  --color-card: #FFFFFF;            /* Pure white card surface */
+  --color-surface-ice: #EBF4FF;     /* Soft ice-blue chip surface */
+  --color-surface-neutral: #EFEFF4; /* Neutral grey surface for chips & secondary buttons */
+  --color-text-primary: #0A0A0C;    /* Pitch charcoal text (Maximum contrast) */
+  --color-text-secondary: #3A3A3C;  /* Rich slate grey for secondary body (Never washed out) */
+  --color-text-tertiary: #6E6E73;   /* Metadata & micro-copy */
+  --color-accent-blue: #0071E3;     /* Apple Flagship Royal Azure */
   --color-accent-blue-hover: #0077ED;
-  --color-accent-amber: #B64400;    /* color-3: Deep Amber Accent */
-  --color-accent-orange: #FF791B;   /* color-5: Vibrant Orange Accent */
-  --color-border: #D2D2D7;          /* color-6: Apple Hairline Border */
-  --color-white: #FFFFFF;           /* color-10: Text Light / Surface */
+  --color-accent-amber: #FF6B35;    /* Sunset Orange for alerts & highlights */
+  --color-accent-green: #10B981;    /* Fresh Emerald Green for confirmed status */
+  --color-border: #D2D2D7;          /* Hairline crisp border */
+  --color-border-hover: #0071E3;
 
-  /* Semantic Aliases */
+  /* Semantic Variables */
   --bg-page: var(--color-canvas);
   --bg-card: var(--color-card);
   --text-main: var(--color-text-primary);
@@ -35,23 +36,23 @@
   --secondary-orange-hover: var(--color-accent-blue-hover);
   --secondary-orange-light: var(--color-surface-ice);
 
-  /* Apple Shapes & Radii */
+  /* Shapes & Radii */
   --radius-sm: 28px;
   --radius-md: 36px;
   --radius-pill: 980px;
   --radius-seat: 12px;
 
-  /* Elevation */
-  --shadow-sm: rgba(0, 0, 0, 0) 0px 0px 0px 1px inset;
-  --shadow-md: rgba(0, 0, 0, 0.04) 0px 2px 8px 0px;
-  --shadow-lg: rgba(0, 0, 0, 0.08) 2px 4px 16px 0px;
-  --shadow-xl: rgba(0, 0, 0, 0.12) 0px 8px 30px 0px;
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.07);
+  --shadow-xl: 0 16px 40px rgba(0, 0, 0, 0.10);
 
-  /* Interactive Seat States */
+  /* Interactive Seat Colors */
   --seat-available-bg: #FFFFFF;
-  --seat-available-border: var(--color-border);
-  --seat-available-text: var(--color-text-primary);
-  --seat-selected-bg: var(--color-accent-blue);
+  --seat-available-border: #D2D2D7;
+  --seat-available-text: #0A0A0C;
+  --seat-selected-bg: #0071E3;
   --seat-selected-text: #FFFFFF;
   --seat-booked-bg: #E8E8ED;
   --seat-booked-text: #8E8E93;
@@ -60,37 +61,44 @@
   --seat-ladies-text: #FF2D55;
 }
 
-/* Apple Dark Mode Theme */
+/* ===================================================================
+   AESTHETIC DARK MODE (Midnight Obsidian & Radiant High-Contrast)
+   =================================================================== */
 [data-theme="dark"] {
-  --color-canvas: #000000;
-  --color-surface-ice: #1C3854;
-  --color-surface-neutral: #1C1C1E;
-  --color-card: #1D1D1F;
-  --color-text-primary: #F5F5F7;
-  --color-text-secondary: #86868B;
-  --color-accent-blue: #2997FF;
+  --color-canvas: #0E0E12;          /* Deep Midnight Charcoal (Soft, luxury OLED) */
+  --color-card: #1A1A22;            /* Rich Dark Card Surface */
+  --color-surface-ice: #162B44;     /* Dark Ice Surface */
+  --color-surface-neutral: #262632; /* Neutral dark chips */
+  --color-text-primary: #FFFFFF;    /* 100% PURE RADIANT WHITE HEADINGS */
+  --color-text-secondary: #E2E2EA;  /* LUMINOUS PLATINUM SECONDARY TEXT (High visibility) */
+  --color-text-tertiary: #B2B2BC;   /* Metadata & subtext */
+  --color-accent-blue: #2997FF;     /* Luminous Electric Apple Blue */
   --color-accent-blue-hover: #47A3FF;
-  --color-accent-amber: #FF9F0A;
-  --color-accent-orange: #FF791B;
-  --color-border: #38383A;
+  --color-accent-amber: #FF9F0A;    /* Luminous Amber Orange */
+  --color-accent-green: #30D158;    /* Luminous Emerald */
+  --color-border: #2E2E3C;          /* Architectural subtle hairline */
+  --color-border-hover: #2997FF;
 
-  --bg-page: #000000;
-  --bg-card: #1D1D1F;
-  --text-main: #F5F5F7;
-  --text-muted: #86868B;
-  --border-color: #38383A;
+  --bg-page: var(--color-canvas);
+  --bg-card: var(--color-card);
+  --text-main: var(--color-text-primary);
+  --text-muted: var(--color-text-secondary);
+  --border-color: var(--color-border);
 
-  --seat-available-bg: #1D1D1F;
-  --seat-available-border: #424245;
-  --seat-available-text: #F5F5F7;
-  --seat-booked-bg: #2C2C2E;
-  --seat-booked-text: #636366;
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.45);
+  --shadow-xl: 0 16px 50px rgba(0, 0, 0, 0.55);
+
+  --seat-available-bg: #22222E;
+  --seat-available-border: #3A3A4C;
+  --seat-available-text: #FFFFFF;
+  --seat-booked-bg: #2A2A34;
+  --seat-booked-text: #686874;
 }
 
 /* ===================================================================
-   BASE TYPOGRAPHY & BODY (SF PRO STACK)
+   BASE TYPOGRAPHY & BODY (SF Pro Native Font Stack)
    =================================================================== */
-
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -99,9 +107,9 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   background-color: var(--bg-page);
   color: var(--text-main);
-  line-height: 1.47059;
+  line-height: 1.5;
   font-size: 15px;
-  letter-spacing: -0.022em;
+  letter-spacing: -0.018em;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -110,100 +118,34 @@ body {
   transition: background-color 0.3s cubic-bezier(0, 0, 0.5, 1), color 0.3s cubic-bezier(0, 0, 0.5, 1);
 }
 
-/* Apple SF Pro Display Headings */
+/* Headings in SF Pro Display (100% Brightly Visible) */
 h1, h2, h3, h4, h5, h6,
 .display-1, .display-2, .display-3, .display-4, .display-5, .display-6,
 .navbar-brand, .hero-title {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   color: var(--text-main) !important;
+}
+
+/* Text Utilities for Maximum Contrast */
+.text-main {
+  color: var(--text-main) !important;
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
 }
 
 /* Micro Typography Scale */
 .text-xs { font-size: 11px !important; }
-.text-sm, .micro-label { font-size: 12px !important; font-weight: 500; }
+.text-sm, .micro-label { font-size: 12px !important; font-weight: 600; }
 .text-base { font-size: 15px !important; }
 .text-lg { font-size: 17px !important; }
 .text-xl { font-size: 21px !important; }
 .text-2xl { font-size: 28px !important; }
 .text-3xl { font-size: 40px !important; }
 .text-4xl { font-size: 56px !important; }
-
-/* Micro Labels */
-.form-label, .badge, .micro-label, thead th {
-  letter-spacing: -0.01em;
-  font-weight: 600;
-}
-
-/* ===================================================================
-   SEARCH WIDGET LABELS ("FROM CITY", "TO CITY", "JOURNEY DATE")
-   =================================================================== */
-
-/* 1. Base / Light Mode Label Colors */
-.form-label, .search-label {
-  color: #1D1D1F !important;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-/* 2. SPECIFIC "TO CITY" FONT COLOR (Change this color anytime!) */
-.to-city-label {
-  color: #FF791B !important; /* <-- CHANGE TO CITY FONT COLOR HERE (e.g. #FF791B, #0066CC, #FFFFFF) */
-}
-
-/* 3. SPECIFIC "FROM CITY" FONT COLOR */
-.from-city-label {
-  color: #0066CC !important; /* <-- CHANGE FROM CITY FONT COLOR HERE */
-}
-
-/* 4. SPECIFIC "JOURNEY DATE" FONT COLOR */
-.journey-date-label {
-  color: #1D1D1F !important; /* <-- CHANGE JOURNEY DATE FONT COLOR HERE */
-}
-
-/* 5. DARK MODE HIGH-VISIBILITY OVERRIDES */
-[data-theme="dark"] .form-label,
-[data-theme="dark"] .form-label.text-muted,
-[data-theme="dark"] .search-label {
-  color: #F5F5F7 !important; /* Crisp readable white in Dark Mode */
-}
-
-[data-theme="dark"] .to-city-label {
-  color: #FF9F0A !important; /* <-- CHANGE TO CITY DARK MODE COLOR HERE (e.g. #FF9F0A, #FFFFFF) */
-}
-
-[data-theme="dark"] .from-city-label {
-  color: #2997FF !important; /* <-- CHANGE FROM CITY DARK MODE COLOR HERE */
-}
-
-[data-theme="dark"] .journey-date-label {
-  color: #F5F5F7 !important; /* <-- CHANGE JOURNEY DATE DARK MODE COLOR HERE */
-}
-
-/* 6. Input Placeholder & Dark Field Styling */
-.form-control::placeholder {
-  color: #8E8E93 !important;
-  opacity: 0.8 !important;
-}
-
-[data-theme="dark"] .form-control::placeholder {
-  color: #A1A1A6 !important;
-  opacity: 1 !important;
-}
-
-[data-theme="dark"] .form-control {
-  background-color: #2C2C2E !important;
-  color: #FFFFFF !important;
-  border-color: #3A3A3C !important;
-}
-
-[data-theme="dark"] .input-group-text {
-  background-color: #2C2C2E !important;
-  border-color: #3A3A3C !important;
-  color: #A1A1A6 !important;
-}
 
 /* Hairline Borders */
 .border, .border-top, .border-bottom, .border-start, .border-end {
@@ -220,32 +162,34 @@ h1, h2, h3, h4, h5, h6,
 }
 ::-webkit-scrollbar-thumb {
   background: #C7C7CC;
-  border-radius: 980px;
+  border-radius: var(--radius-pill);
+}
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #3A3A4C;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8E8E93;
+  background: var(--color-accent-blue);
 }
 
 /* ===================================================================
    APPLE FROSTED GLASS NAVBAR
    =================================================================== */
-
 .navbar {
-  background-color: rgba(245, 245, 247, 0.82) !important;
+  background-color: rgba(245, 245, 247, 0.85) !important;
   backdrop-filter: saturate(180%) blur(20px) !important;
   -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
-  border-bottom: 1px solid rgba(210, 210, 215, 0.7) !important;
+  border-bottom: 1px solid rgba(226, 226, 232, 0.8) !important;
   transition: background-color 0.3s ease;
 }
 
 [data-theme="dark"] .navbar {
-  background-color: rgba(0, 0, 0, 0.8) !important;
-  border-bottom: 1px solid rgba(56, 56, 58, 0.7) !important;
+  background-color: rgba(18, 18, 24, 0.85) !important;
+  border-bottom: 1px solid rgba(46, 46, 60, 0.8) !important;
 }
 
 .navbar-brand {
-  font-size: 19px !important;
-  font-weight: 600 !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
   color: var(--text-main) !important;
   display: flex;
   align-items: center;
@@ -253,9 +197,9 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .navbar .nav-link {
-  font-size: 13px !important;
-  font-weight: 400 !important;
-  color: var(--color-text-secondary) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--text-muted) !important;
   padding: 6px 14px !important;
   border-radius: var(--radius-pill);
   transition: all 0.2s cubic-bezier(0, 0, 0.5, 1);
@@ -263,7 +207,7 @@ h1, h2, h3, h4, h5, h6,
 
 .navbar .nav-link:hover, .navbar .nav-link.active {
   color: var(--text-main) !important;
-  background-color: rgba(0, 0, 0, 0.04);
+  background-color: rgba(0, 0, 0, 0.05);
 }
 
 [data-theme="dark"] .navbar .nav-link:hover,
@@ -273,14 +217,112 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* ===================================================================
-   APPLE PILL BUTTONS (radius: 980px)
+   CITY LABELS & SEARCH INPUT STYLING (100% BRIGHT & VISIBLE)
    =================================================================== */
 
+/* Base Search Widget Labels */
+.form-label, .search-label {
+  color: var(--text-main) !important;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* SPECIFIC "FROM CITY" COLOR (Bright Blue) */
+.from-city-label {
+  color: #0071E3 !important;
+  font-weight: 700 !important;
+}
+
+/* SPECIFIC "TO CITY" COLOR (Vibrant Amber/Orange) */
+.to-city-label {
+  color: #FF6B35 !important;
+  font-weight: 700 !important;
+}
+
+/* SPECIFIC "JOURNEY DATE" COLOR */
+.journey-date-label {
+  color: var(--text-main) !important;
+  font-weight: 700 !important;
+}
+
+/* Dark Mode Overrides for Labels (Maximum Luminosity & Glow) */
+[data-theme="dark"] .form-label,
+[data-theme="dark"] .search-label {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .from-city-label {
+  color: #5AC8FA !important; /* Radiant Apple Sky Cyan - ultra visible on dark card! */
+}
+
+[data-theme="dark"] .to-city-label {
+  color: #FF9F0A !important; /* Luminous Sunset Amber - ultra visible on dark card! */
+}
+
+[data-theme="dark"] .journey-date-label {
+  color: #FFFFFF !important; /* Pure White */
+}
+
+/* Form Inputs & Placeholders */
+.form-control, .form-select {
+  border-radius: 14px !important;
+  border: 1.5px solid var(--border-color);
+  background-color: #FFFFFF;
+  color: #0A0A0C !important;
+  font-weight: 600;
+  padding: 11px 16px;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+.form-control::placeholder {
+  color: #6E6E73 !important;
+  font-weight: 500;
+  opacity: 1 !important;
+}
+
+/* Inputs in Dark Mode */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  background-color: #22222C !important;
+  color: #FFFFFF !important;
+  border-color: #3E3E50 !important;
+}
+
+[data-theme="dark"] .form-control::placeholder {
+  color: #E2E2EA !important; /* Radiant platinum placeholder - crisp, clear, impossible to miss */
+  opacity: 1 !important;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--color-accent-blue) !important;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.25) !important;
+  outline: none;
+}
+
+.input-group-text {
+  border-radius: 14px !important;
+  background-color: #FFFFFF;
+  border-color: var(--border-color);
+  color: #0071E3;
+}
+
+[data-theme="dark"] .input-group-text {
+  background-color: #22222C !important;
+  border-color: #3E3E50 !important;
+  color: #5AC8FA !important; /* Glowing sky cyan icon */
+}
+
+/* ===================================================================
+   APPLE PILL BUTTONS (radius: 980px)
+   =================================================================== */
 .btn {
   border-radius: var(--radius-pill) !important;
   font-size: 14px;
-  font-weight: 500;
-  padding: 8px 18px;
+  font-weight: 600;
+  padding: 9px 20px;
   letter-spacing: -0.01em;
   transition: all 0.2s cubic-bezier(0, 0, 0.5, 1);
   display: inline-flex;
@@ -292,20 +334,22 @@ h1, h2, h3, h4, h5, h6,
 /* Primary Apple Blue Button */
 .btn-primary, .brand-gradient-orange {
   background-color: var(--color-accent-blue) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(0, 0, 0, 0.05) 100%) !important;
   border: 1px solid var(--color-accent-blue) !important;
   color: #FFFFFF !important;
-  box-shadow: none !important;
+  box-shadow: 0 2px 8px rgba(0, 113, 227, 0.25) !important;
 }
 
 .btn-primary:hover, .brand-gradient-orange:hover {
   background-color: var(--color-accent-blue-hover) !important;
   border-color: var(--color-accent-blue-hover) !important;
   color: #FFFFFF !important;
-  transform: scale(1.02);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 113, 227, 0.35) !important;
 }
 
 .btn-primary:active, .brand-gradient-orange:active {
-  transform: scale(0.98);
+  transform: translateY(0);
 }
 
 /* Secondary Button (Neutral Surface Pill) */
@@ -316,8 +360,14 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .btn-secondary:hover, .btn-light:hover {
-  background-color: #DCDCE2 !important;
+  background-color: #E2E2EA !important;
   color: var(--text-main) !important;
+}
+
+[data-theme="dark"] .btn-secondary:hover,
+[data-theme="dark"] .btn-light:hover {
+  background-color: #343444 !important;
+  color: #FFFFFF !important;
 }
 
 /* Outline Pill Button */
@@ -334,7 +384,7 @@ h1, h2, h3, h4, h5, h6,
 
 .btn-outline-secondary {
   background-color: transparent !important;
-  border: 1px solid var(--color-border) !important;
+  border: 1px solid var(--border-color) !important;
   color: var(--text-main) !important;
 }
 
@@ -343,10 +393,22 @@ h1, h2, h3, h4, h5, h6,
   color: var(--text-main) !important;
 }
 
+/* Time slot buttons in filters */
+.time-slot-btn {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+.time-slot-btn.active {
+  background-color: var(--color-accent-blue) !important;
+  color: #FFFFFF !important;
+  border-color: var(--color-accent-blue) !important;
+}
+
 /* Pill Badges */
 .badge {
   border-radius: var(--radius-pill) !important;
-  padding: 5px 12px !important;
+  padding: 6px 14px !important;
   font-size: 12px !important;
   font-weight: 600 !important;
   letter-spacing: -0.01em !important;
@@ -357,9 +419,18 @@ h1, h2, h3, h4, h5, h6,
   color: var(--color-accent-blue) !important;
 }
 
+[data-theme="dark"] .badge-apple-blue {
+  background-color: #162E48 !important;
+  color: #5AC8FA !important;
+}
+
 .badge-apple-orange {
   background-color: #FFF2E8 !important;
   color: var(--color-accent-amber) !important;
+}
+[data-theme="dark"] .badge-apple-orange {
+  background-color: #3A2314 !important;
+  color: #FF9F0A !important;
 }
 
 .badge-apple-neutral {
@@ -367,10 +438,14 @@ h1, h2, h3, h4, h5, h6,
   color: var(--text-main) !important;
 }
 
+[data-theme="dark"] .badge-apple-neutral {
+  background-color: #262632 !important;
+  color: #FFFFFF !important;
+}
+
 /* ===================================================================
    APPLE ROUNDED PRODUCT CARDS (radius: 28px)
    =================================================================== */
-
 .card, .floating-search-card {
   border-radius: var(--radius-sm) !important;
   background-color: var(--bg-card) !important;
@@ -381,55 +456,62 @@ h1, h2, h3, h4, h5, h6,
 
 .card:hover {
   box-shadow: var(--shadow-lg);
-  transform: scale(1.006);
-  border-color: #C0C0C6 !important;
+  transform: translateY(-2px);
+  border-color: var(--color-border-hover) !important;
 }
 
-[data-theme="dark"] .card:hover {
-  border-color: #555558 !important;
+/* High Contrast Enforcements for All Cards */
+body:not([data-theme="dark"]) .card,
+body:not([data-theme="dark"]) .bg-card,
+body:not([data-theme="dark"]) .bg-white {
+  background-color: #FFFFFF !important;
+  color: #0A0A0C !important;
+  border-color: #E2E2E8 !important;
 }
 
-/* Form Controls & Inputs */
-.form-control, .form-select {
-  border-radius: 14px !important;
-  border: 1px solid var(--border-color);
-  background-color: #FFFFFF;
-  color: var(--text-main);
-  padding: 10px 16px;
-  font-size: 15px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+body:not([data-theme="dark"]) .card h1,
+body:not([data-theme="dark"]) .card h2,
+body:not([data-theme="dark"]) .card h3,
+body:not([data-theme="dark"]) .card h4,
+body:not([data-theme="dark"]) .card h5,
+body:not([data-theme="dark"]) .card h6 {
+  color: #0A0A0C !important;
 }
 
-[data-theme="dark"] .form-control,
-[data-theme="dark"] .form-select {
-  background-color: #1C1C1E;
-  color: #F5F5F7;
-  border-color: #38383A;
+body:not([data-theme="dark"]) .card p,
+body:not([data-theme="dark"]) .card small,
+body:not([data-theme="dark"]) .text-muted {
+  color: #3A3A3C !important;
 }
 
-.form-control:focus, .form-select:focus {
-  border-color: var(--color-accent-blue) !important;
-  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.25) !important;
-  outline: none;
+/* Dark Mode Card Overrides (Zero Clash, Maximum Contrast) */
+[data-theme="dark"] .card,
+[data-theme="dark"] .bg-card,
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .floating-search-card {
+  background-color: #1A1A22 !important;
+  color: #FFFFFF !important;
+  border-color: #2E2E3C !important;
 }
 
-.input-group-text {
-  border-radius: 14px !important;
-  background-color: #FFFFFF;
-  border-color: var(--border-color);
-  color: var(--text-muted);
+[data-theme="dark"] .card h1,
+[data-theme="dark"] .card h2,
+[data-theme="dark"] .card h3,
+[data-theme="dark"] .card h4,
+[data-theme="dark"] .card h5,
+[data-theme="dark"] .card h6 {
+  color: #FFFFFF !important;
 }
 
-[data-theme="dark"] .input-group-text {
-  background-color: #1C1C1E;
-  border-color: #38383A;
-  color: #86868B;
+[data-theme="dark"] .card p,
+[data-theme="dark"] .card small,
+[data-theme="dark"] .text-muted {
+  color: #E2E2EA !important;
 }
 
 /* ===================================================================
-   HERO SECTION (Apple Keynote Product Showcase)
+   HERO SECTION (Apple Store Keynote Showcase)
    =================================================================== */
-
 .hero-wrapper {
   background-color: var(--color-canvas) !important;
   color: var(--text-main) !important;
@@ -447,28 +529,29 @@ h1, h2, h3, h4, h5, h6,
   padding: 6px 16px;
   border-radius: var(--radius-pill);
   background-color: var(--color-surface-neutral);
-  color: var(--color-text-primary);
+  color: var(--text-main);
   font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 1rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.02em;
 }
 
 .hero-title {
-  font-size: clamp(36px, 6vw, 64px);
-  font-weight: 700;
+  font-size: clamp(38px, 6vw, 64px);
+  font-weight: 800;
   line-height: 1.08;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   color: var(--text-main) !important;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .hero-subtitle {
   font-size: clamp(16px, 2.5vw, 21px);
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--text-muted) !important;
-  max-width: 680px;
-  margin: 0 auto 1.5rem auto;
+  max-width: 700px;
+  margin: 0 auto 2rem auto;
 }
 
 .text-apple-blue {
@@ -476,24 +559,21 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .text-apple-orange {
-  color: var(--color-accent-orange) !important;
+  color: var(--color-accent-amber) !important;
 }
 
-/* Floating Search Widget (Apple Pill Style) */
+/* Floating Search Widget */
 .floating-search-card {
-  margin-top: -3rem;
+  margin-top: -3.25rem;
   position: relative;
   z-index: 10;
-  padding: 1.75rem 2rem;
-  border-radius: var(--radius-sm) !important;
-  background-color: var(--bg-card) !important;
+  padding: 2rem 2.25rem;
   box-shadow: var(--shadow-xl);
 }
 
 /* ===================================================================
-   BUS SEAT MAP (Apple Rounded Chassis & Seats)
+   BUS SEAT MAP
    =================================================================== */
-
 .bus-chassis {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -507,13 +587,14 @@ h1, h2, h3, h4, h5, h6,
 .bus-front-indicator {
   background-color: var(--color-surface-neutral);
   border-radius: var(--radius-pill);
-  padding: 6px 14px;
+  padding: 7px 16px;
   text-align: center;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-muted);
   margin-bottom: 1.5rem;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .seat {
@@ -525,7 +606,7 @@ h1, h2, h3, h4, h5, h6,
   align-items: center;
   justify-content: center;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0, 0, 0.5, 1);
   border: 1px solid var(--seat-available-border);
@@ -551,7 +632,7 @@ h1, h2, h3, h4, h5, h6,
   background-color: var(--color-accent-blue) !important;
   border-color: var(--color-accent-blue) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 113, 227, 0.4);
   transform: scale(1.06);
 }
 
@@ -572,7 +653,6 @@ h1, h2, h3, h4, h5, h6,
 /* ===================================================================
    E-TICKET BOARDING PASS (Apple Wallet Card Aesthetic)
    =================================================================== */
-
 .ticket-container {
   max-width: 780px;
   margin: 2rem auto;
@@ -584,7 +664,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .ticket-header {
-  background-color: var(--color-text-primary);
+  background-color: #0A0A0C;
   color: #FFFFFF;
   padding: 2rem 2.25rem;
   display: flex;
@@ -593,7 +673,8 @@ h1, h2, h3, h4, h5, h6,
 }
 
 [data-theme="dark"] .ticket-header {
-  background-color: #2C2C2E;
+  background-color: #121218;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .ticket-body {
@@ -608,9 +689,9 @@ h1, h2, h3, h4, h5, h6,
 
 .ticket-qr-box {
   border: 1px solid var(--border-color);
-  border-radius: 16px !important;
+  border-radius: 18px !important;
   padding: 12px;
-  background-color: #FFFFFF;
+  background-color: #FFFFFF !important; /* Always white so phones can scan QR */
   display: inline-block;
   box-shadow: var(--shadow-sm);
 }
@@ -627,13 +708,13 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .toast {
-  padding: 12px 20px;
+  padding: 12px 22px;
   border-radius: var(--radius-pill) !important;
-  background-color: rgba(29, 29, 31, 0.92) !important;
+  background-color: rgba(26, 26, 34, 0.95) !important;
   backdrop-filter: blur(20px);
   color: #FFFFFF !important;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   box-shadow: var(--shadow-xl);
   display: flex;
   align-items: center;
