@@ -50,6 +50,12 @@ out/
 # VS Code
 .vscode/
 
+# H2 Database file storage
+data/
+*.db
+
+.vscode/
+
 # OS generated files
 Thumbs.db
 Desktop.ini
