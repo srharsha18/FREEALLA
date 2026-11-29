@@ -732,3 +732,45 @@ body:not([data-theme="dark"]) .text-muted {
     opacity: 1;
   }
 }
+
+/* ===================================================================
+   ACCESSIBILITY & FOCUS STATES (WCAG 2.1 AA Compliant)
+   =================================================================== */
+:focus-visible {
+  outline: 2px solid var(--color-accent-blue) !important;
+  outline-offset: 2px !important;
+}
+
+[data-theme="dark"] :focus-visible {
+  outline: 2px solid #5AC8FA !important;
+  outline-offset: 2px !important;
+}
+
+.btn:focus-visible,
+.seat-item:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.45) !important;
+  outline: 2px solid var(--color-accent-blue) !important;
+  outline-offset: 2px !important;
+}
+
+[data-theme="dark"] .btn:focus-visible,
+[data-theme="dark"] .seat-item:focus-visible,
+[data-theme="dark"] .form-control:focus-visible,
+[data-theme="dark"] .form-select:focus-visible {
+  box-shadow: 0 0 0 3px rgba(90, 200, 250, 0.45) !important;
+  outline: 2px solid #5AC8FA !important;
+  outline-offset: 2px !important;
+}
+
+/* Respect user's motion preferences for vestibular health */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

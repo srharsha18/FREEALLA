@@ -260,17 +260,31 @@
             grid.innerHTML = currentDeckSeats.map(seat => {
                 const isSelected = selectedSeats.some(s => s.id === seat.id);
                 let stateClass = 'seat-available';
-                if (seat.booked) stateClass = 'seat-booked';
-                else if (isSelected) stateClass = 'seat-selected';
-                else if (seat.ladiesReserved) stateClass = 'seat-ladies';
+                let statusLabel = 'Available';
+                if (seat.booked) {
+                    stateClass = 'seat-booked';
+                    statusLabel = 'Booked';
+                } else if (isSelected) {
+                    stateClass = 'seat-selected';
+                    statusLabel = 'Selected';
+                } else if (seat.ladiesReserved) {
+                    stateClass = 'seat-ladies';
+                    statusLabel = 'Ladies Reserved';
+                }
 
                 const sleeperClass = isSleeper ? 'seat-sleeper' : '';
 
                 return `
                     <div class="seat-item ${sleeperClass} ${stateClass}"
+                         role="button"
+                         tabindex="${seat.booked ? '-1' : '0'}"
+                         aria-label="Seat ${seat.seatNumber}, ${statusLabel}"
+                         aria-pressed="${isSelected}"
+                         aria-disabled="${seat.booked}"
                          onclick="toggleSeatSelection(${seat.id})"
-                         title="Seat ${seat.seatNumber} ${seat.booked ? '(Booked)' : seat.ladiesReserved ? '(Ladies Reserved)' : ''}">
-                        <i class="fa-solid ${isSleeper ? 'fa-bed' : 'fa-couch'} mb-1" style="font-size:10px;"></i>
+                         onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleSeatSelection(${seat.id}); }"
+                         title="Seat ${seat.seatNumber} (${statusLabel})">
+                        <i class="fa-solid ${isSleeper ? 'fa-bed' : 'fa-couch'} mb-1" style="font-size:10px;" aria-hidden="true"></i>
                         <span>${seat.seatNumber}</span>
                     </div>
                 `;
