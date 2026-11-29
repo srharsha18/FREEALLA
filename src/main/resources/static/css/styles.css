@@ -136,6 +136,75 @@ h1, h2, h3, h4, h5, h6,
   font-weight: 600;
 }
 
+/* ===================================================================
+   SEARCH WIDGET LABELS ("FROM CITY", "TO CITY", "JOURNEY DATE")
+   =================================================================== */
+
+/* 1. Base / Light Mode Label Colors */
+.form-label, .search-label {
+  color: #1D1D1F !important;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* 2. SPECIFIC "TO CITY" FONT COLOR (Change this color anytime!) */
+.to-city-label {
+  color: #FF791B !important; /* <-- CHANGE TO CITY FONT COLOR HERE (e.g. #FF791B, #0066CC, #FFFFFF) */
+}
+
+/* 3. SPECIFIC "FROM CITY" FONT COLOR */
+.from-city-label {
+  color: #0066CC !important; /* <-- CHANGE FROM CITY FONT COLOR HERE */
+}
+
+/* 4. SPECIFIC "JOURNEY DATE" FONT COLOR */
+.journey-date-label {
+  color: #1D1D1F !important; /* <-- CHANGE JOURNEY DATE FONT COLOR HERE */
+}
+
+/* 5. DARK MODE HIGH-VISIBILITY OVERRIDES */
+[data-theme="dark"] .form-label,
+[data-theme="dark"] .form-label.text-muted,
+[data-theme="dark"] .search-label {
+  color: #F5F5F7 !important; /* Crisp readable white in Dark Mode */
+}
+
+[data-theme="dark"] .to-city-label {
+  color: #FF9F0A !important; /* <-- CHANGE TO CITY DARK MODE COLOR HERE (e.g. #FF9F0A, #FFFFFF) */
+}
+
+[data-theme="dark"] .from-city-label {
+  color: #2997FF !important; /* <-- CHANGE FROM CITY DARK MODE COLOR HERE */
+}
+
+[data-theme="dark"] .journey-date-label {
+  color: #F5F5F7 !important; /* <-- CHANGE JOURNEY DATE DARK MODE COLOR HERE */
+}
+
+/* 6. Input Placeholder & Dark Field Styling */
+.form-control::placeholder {
+  color: #8E8E93 !important;
+  opacity: 0.8 !important;
+}
+
+[data-theme="dark"] .form-control::placeholder {
+  color: #A1A1A6 !important;
+  opacity: 1 !important;
+}
+
+[data-theme="dark"] .form-control {
+  background-color: #2C2C2E !important;
+  color: #FFFFFF !important;
+  border-color: #3A3A3C !important;
+}
+
+[data-theme="dark"] .input-group-text {
+  background-color: #2C2C2E !important;
+  border-color: #3A3A3C !important;
+  color: #A1A1A6 !important;
+}
+
 /* Hairline Borders */
 .border, .border-top, .border-bottom, .border-start, .border-end {
   border-color: var(--border-color) !important;
