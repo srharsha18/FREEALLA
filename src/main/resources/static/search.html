@@ -10,6 +10,9 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <!-- Custom Stylesheet -->
     <link rel="stylesheet" href="/css/styles.css?v=10">
+    <!-- Leaflet Open-Source Interactive Map CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 </head>
 <body>
 
@@ -174,6 +177,25 @@
                     </div>
                 </div>
 
+                <!-- Route Map Banner & Toggle -->
+                <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-white rounded-4 shadow-sm border-0">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-map-location-dot text-apple-blue fs-5"></i>
+                        <div>
+                            <strong class="d-block text-main" id="mapRouteHeader">Karnataka Highway Route Map</strong>
+                            <small class="text-muted" id="mapRouteSub">OpenStreetMap live highway visualizer</small>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="toggleSearchMap()">
+                        <i class="fa-solid fa-map me-1"></i> <span id="toggleMapBtnText">Show Route Map</span>
+                    </button>
+                </div>
+
+                <!-- Collapsible Leaflet Map Container -->
+                <div id="searchMapCard" class="card p-3 mb-3 border shadow-sm d-none" style="border-radius: 20px !important;">
+                    <div id="searchLeafletMap" style="height: 340px; width: 100%; border-radius: 14px;"></div>
+                </div>
+
                 <!-- Bus Cards Container -->
                 <div id="busCardsContainer" class="d-flex flex-column gap-3">
                     <!-- Populated dynamically via JS -->
@@ -204,6 +226,82 @@
         let allBuses = [];
         let filteredBuses = [];
         let selectedTimeSlot = 'all';
+        let searchMap = null;
+        let searchMapLayer = null;
+
+        const CITY_COORDINATES = {
+            "Bengaluru": [12.9716, 77.5946],
+            "Mysuru": [12.2958, 76.6394],
+            "Mangaluru": [12.9141, 74.8560],
+            "Udupi": [13.3409, 74.7421],
+            "Hubballi": [15.3647, 75.1240],
+            "Belagavi": [15.8497, 74.4977],
+            "Davanagere": [14.4644, 75.9218],
+            "Shivamogga": [13.9299, 75.5681],
+            "Gokarna": [14.5479, 74.3188],
+            "Kalaburagi": [17.3297, 76.8343],
+            "Chikkamagaluru": [13.3161, 75.7720],
+            "Ballari": [15.1394, 76.9214],
+            "Hassan": [13.0072, 76.1030],
+            "Madikeri": [12.4244, 75.7382]
+        };
+
+        function toggleSearchMap() {
+            const mapCard = document.getElementById('searchMapCard');
+            const btnText = document.getElementById('toggleMapBtnText');
+            if (mapCard.classList.contains('d-none')) {
+                mapCard.classList.remove('d-none');
+                btnText.textContent = 'Hide Route Map';
+                setTimeout(() => {
+                    initSearchMap();
+                }, 100);
+            } else {
+                mapCard.classList.add('d-none');
+                btnText.textContent = 'Show Route Map';
+            }
+        }
+
+        function initSearchMap() {
+            if (!searchMap) {
+                searchMap = L.map('searchLeafletMap').setView([14.0, 76.0], 7);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 18,
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                }).addTo(searchMap);
+                searchMapLayer = L.layerGroup().addTo(searchMap);
+            } else {
+                searchMap.invalidateSize();
+            }
+
+            renderSearchRouteMap();
+        }
+
+        function renderSearchRouteMap() {
+            if (!searchMap || !searchMapLayer) return;
+            searchMapLayer.clearLayers();
+
+            const fromCoord = CITY_COORDINATES[currentFrom];
+            const toCoord = CITY_COORDINATES[currentTo];
+
+            if (fromCoord && toCoord) {
+                const fromMarker = L.circleMarker(fromCoord, { radius: 8, fillColor: '#0071E3', color: '#FFF', weight: 2, fillOpacity: 1 }).bindPopup(`<b>Origin: ${currentFrom}</b>`);
+                const toMarker = L.circleMarker(toCoord, { radius: 8, fillColor: '#FF6B35', color: '#FFF', weight: 2, fillOpacity: 1 }).bindPopup(`<b>Destination: ${currentTo}</b>`);
+                searchMapLayer.addLayer(fromMarker);
+                searchMapLayer.addLayer(toMarker);
+
+                const line = L.polyline([fromCoord, toCoord], { color: '#0071E3', weight: 5, opacity: 0.85 });
+                line.bindPopup(`<b>🛣️ ${currentFrom} ➔ ${currentTo}</b><br>Available Buses: ${filteredBuses.length}`);
+                searchMapLayer.addLayer(line);
+
+                searchMap.fitBounds(L.latLngBounds([fromCoord, toCoord]), { padding: [40, 40] });
+            } else {
+                for (const [city, coord] of Object.entries(CITY_COORDINATES)) {
+                    const m = L.circleMarker(coord, { radius: 6, fillColor: '#0071E3', color: '#FFF', weight: 2, fillOpacity: 0.9 }).bindPopup(`<b>🚏 ${city}</b>`);
+                    searchMapLayer.addLayer(m);
+                }
+                searchMap.setView([14.0, 76.0], 7);
+            }
+        }
 
         const urlParams = new URLSearchParams(window.location.search);
         let currentFrom = urlParams.get('from') || '';
@@ -348,6 +446,7 @@
 
             badge.textContent = `${filteredBuses.length} Buses Found`;
             summary.textContent = `Showing ${filteredBuses.length} of ${allBuses.length} bus options`;
+            if (searchMap) renderSearchRouteMap();
 
             if (filteredBuses.length === 0) {
                 container.innerHTML = '';

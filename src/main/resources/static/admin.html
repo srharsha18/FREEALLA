@@ -10,6 +10,9 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <!-- Custom Stylesheet -->
     <link rel="stylesheet" href="/css/styles.css?v=10">
+    <!-- Leaflet Open-Source Interactive Map CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 </head>
 <body class="bg-light">
 
@@ -159,6 +162,16 @@
                                 <i class="fa-solid fa-road me-1 text-warning"></i> Active Routes
                             </button>
                         </li>
+                        <li class="nav-item">
+                            <button class="nav-link fw-bold px-4" data-bs-toggle="tab" data-bs-target="#tabUsers">
+                                <i class="fa-solid fa-users me-1 text-info"></i> Customers & Users
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link fw-bold px-4" data-bs-toggle="tab" data-bs-target="#tabMap" onclick="onMapTabSelected()">
+                                <i class="fa-solid fa-map-location-dot me-1 text-danger"></i> Live Karnataka Map
+                            </button>
+                        </li>
                     </ul>
                 </div>
 
@@ -167,14 +180,17 @@
                         
                         <!-- TAB 1: FLEET MANAGEMENT (BUSES) -->
                         <div class="tab-pane fade show active" id="tabBuses">
-                            <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                                 <div>
                                     <h5 class="fw-bold mb-0">Active Bus Fleet</h5>
                                     <small class="text-muted">Click on the status badge to toggle Active / Inactive on live site</small>
                                 </div>
-                                <button class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="loadBusesTable()">
-                                    <i class="fa-solid fa-rotate-right me-1"></i> Refresh
-                                </button>
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="text" id="busSearchInput" class="form-control form-control-sm rounded-pill" placeholder="Filter by Bus No, Operator, or City..." style="max-width:280px;" onkeyup="filterBusesTable(this.value)">
+                                    <button class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="loadBusesTable()">
+                                        <i class="fa-solid fa-rotate-right me-1"></i> Refresh
+                                    </button>
+                                </div>
                             </div>
                             <div class="table-responsive">
                                 <table class="table table-hover align-middle">
@@ -239,6 +255,57 @@
                             <div class="row g-3" id="adminRoutesGrid">
                                 <!-- Populated dynamically -->
                             </div>
+                        </div>
+
+                        <!-- TAB 4: CUSTOMERS & REGISTERED USERS -->
+                        <div class="tab-pane fade" id="tabUsers">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                <div>
+                                    <h5 class="fw-bold mb-0">Registered Customers & Travelers</h5>
+                                    <small class="text-muted">View all authenticated passengers, contact numbers, and booking history</small>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="text" id="userSearchInput" class="form-control form-control-sm rounded-pill" placeholder="Search by name, email, or phone..." style="max-width:280px;" onkeyup="filterUsersTable(this.value)">
+                                    <button class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="loadUsersTable()">
+                                        <i class="fa-solid fa-rotate-right me-1"></i> Refresh
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Customer Name</th>
+                                            <th>Email Address</th>
+                                            <th>Phone Number</th>
+                                            <th>Role</th>
+                                            <th>Registered On</th>
+                                            <th>Total Bookings</th>
+                                            <th class="text-end">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminUsersTbody">
+                                        <!-- Populated dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- TAB 5: OPEN-SOURCE REAL-WORLD KARNATAKA MAP -->
+                        <div class="tab-pane fade" id="tabMap">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                <div>
+                                    <h5 class="fw-bold mb-0"><i class="fa-solid fa-map-location-dot text-apple-blue me-2"></i> Real-World Karnataka Highway Network Map</h5>
+                                    <small class="text-muted">OpenStreetMap with real GPS coordinates, highways (NH-275 Expressway, NH-75, NH-48), and active bus routes</small>
+                                </div>
+                                <div class="d-flex gap-2 align-items-center">
+                                    <span class="badge bg-primary text-white rounded-pill px-3 py-2"><i class="fa-solid fa-circle-info me-1"></i> Click any highway route line or city marker to inspect live buses</span>
+                                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="resetMapCenter()">
+                                        <i class="fa-solid fa-arrows-to-circle me-1"></i> Reset View
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="karnatakaRouteMap" style="height: 540px; width: 100%; border-radius: 20px; border: 1.5px solid var(--border-color); z-index: 1;"></div>
                         </div>
 
                     </div>
@@ -412,6 +479,26 @@
         let allAdminBuses = [];
         let allAdminBookings = [];
         let allRoutes = [];
+        let allAdminUsers = [];
+        let karnatakaMap = null;
+        let mapRouteLayerGroup = null;
+
+        const CITY_COORDINATES = {
+            "Bengaluru": [12.9716, 77.5946],
+            "Mysuru": [12.2958, 76.6394],
+            "Mangaluru": [12.9141, 74.8560],
+            "Udupi": [13.3409, 74.7421],
+            "Hubballi": [15.3647, 75.1240],
+            "Belagavi": [15.8497, 74.4977],
+            "Davanagere": [14.4644, 75.9218],
+            "Shivamogga": [13.9299, 75.5681],
+            "Gokarna": [14.5479, 74.3188],
+            "Kalaburagi": [17.3297, 76.8343],
+            "Chikkamagaluru": [13.3161, 75.7720],
+            "Ballari": [15.1394, 76.9214],
+            "Hassan": [13.0072, 76.1030],
+            "Madikeri": [12.4244, 75.7382]
+        };
 
         document.addEventListener('DOMContentLoaded', () => {
             checkAdminAccess();
@@ -428,12 +515,13 @@
             } else {
                 lockContainer.classList.add('d-none');
                 mainDashboard.classList.remove('d-none');
-                // Load all dashboard sections in parallel for 4x faster rendering
+                // Load all dashboard sections concurrently
                 Promise.all([
                     loadDashboardStats(),
                     loadBusesTable(),
                     loadBookingsTable(),
-                    loadRoutes()
+                    loadRoutes(),
+                    loadUsersTable()
                 ]);
             }
         }
@@ -481,43 +569,136 @@
 
         async function loadBusesTable() {
             try {
-                const res = await fetch(`${API_BASE}/buses/search`);
+                // Fetch all buses directly from admin fleet endpoint
+                const res = await fetch(`${API_BASE}/admin/buses`);
                 allAdminBuses = await res.json();
-                const tbody = document.getElementById('adminBusesTbody');
-
-                tbody.innerHTML = allAdminBuses.map(b => {
-                    const isActive = b.active !== false;
-                    const statusBadge = isActive
-                        ? `<span class="badge bg-success rounded-pill px-3 py-1 fw-bold" style="cursor:pointer;" onclick="toggleBusStatus(${b.id})" title="Click to Deactivate"><i class="fa-solid fa-check me-1"></i> ACTIVE</span>`
-                        : `<span class="badge bg-secondary rounded-pill px-3 py-1 fw-bold" style="cursor:pointer;" onclick="toggleBusStatus(${b.id})" title="Click to Activate"><i class="fa-solid fa-ban me-1"></i> INACTIVE</span>`;
-
-                    return `
-                        <tr>
-                            <td class="fw-bold font-monospace text-primary">${b.busNumber}</td>
-                            <td>
-                                <strong class="d-block">${b.operatorName}</strong>
-                                <small class="text-warning"><i class="fa-solid fa-star"></i> ${b.rating}</small>
-                            </td>
-                            <td>${b.sourceCity} ➔ ${b.destinationCity}</td>
-                            <td><span class="badge bg-light text-primary border rounded-pill">${b.categoryBadge}</span></td>
-                            <td><strong class="text-success">${b.availableSeats}</strong> / ${b.totalSeats}</td>
-                            <td class="fw-bold text-success">${formatCurrency(b.dynamicFare)}</td>
-                            <td>${formatTime(b.departureTime)}</td>
-                            <td>${statusBadge}</td>
-                            <td class="text-end">
-                                <button class="btn btn-outline-primary btn-sm rounded-circle me-1" onclick="inspectBusSeats(${b.id}, '${b.operatorName}', '${b.busNumber}')" title="Inspect Live Seats">
-                                    <i class="fa-solid fa-couch"></i>
-                                </button>
-                                <button class="btn btn-outline-danger btn-sm rounded-circle" onclick="deleteBus(${b.id})" title="Delete Bus">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                </button>
-                            </td>
-                        </tr>
-                    `;
-                }).join('');
+                renderBusesTable(allAdminBuses);
             } catch (e) {
                 showToast('Failed to load fleet table', 'error');
             }
+        }
+
+        function renderBusesTable(list) {
+            const tbody = document.getElementById('adminBusesTbody');
+            if (!tbody) return;
+
+            tbody.innerHTML = list.map(b => {
+                const isActive = b.active !== false;
+                const statusBadge = isActive
+                    ? `<span class="badge bg-success rounded-pill px-3 py-1 fw-bold" style="cursor:pointer;" onclick="toggleBusStatus(${b.id})" title="Click to Deactivate on live site"><i class="fa-solid fa-check me-1"></i> ACTIVE</span>`
+                    : `<span class="badge bg-secondary rounded-pill px-3 py-1 fw-bold" style="cursor:pointer;" onclick="toggleBusStatus(${b.id})" title="Click to Activate on live site"><i class="fa-solid fa-ban me-1"></i> INACTIVE</span>`;
+
+                return `
+                    <tr>
+                        <td class="fw-bold font-monospace text-primary">${b.busNumber}</td>
+                        <td>
+                            <strong class="d-block">${b.operatorName}</strong>
+                            <small class="text-warning"><i class="fa-solid fa-star"></i> ${b.rating || 4.5}</small>
+                        </td>
+                        <td>${b.sourceCity || 'Origin'} ➔ ${b.destinationCity || 'Destination'}</td>
+                        <td><span class="badge bg-light text-primary border rounded-pill">${b.categoryBadge || b.busType}</span></td>
+                        <td><strong class="text-success">${b.availableSeats !== undefined ? b.availableSeats : b.totalSeats}</strong> / ${b.totalSeats}</td>
+                        <td class="fw-bold text-success">${formatCurrency(b.dynamicFare || b.baseFare)}</td>
+                        <td>${formatTime(b.departureTime)}</td>
+                        <td>${statusBadge}</td>
+                        <td class="text-end">
+                            <button class="btn btn-outline-primary btn-sm rounded-circle me-1" onclick="inspectBusSeats(${b.id}, '${b.operatorName}', '${b.busNumber}')" title="Inspect Live Seats">
+                                <i class="fa-solid fa-couch"></i>
+                            </button>
+                            <button class="btn btn-outline-danger btn-sm rounded-circle" onclick="deleteBus(${b.id})" title="Delete Bus">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function filterBusesTable(keyword) {
+            const q = keyword.trim().toLowerCase();
+            const filtered = allAdminBuses.filter(b =>
+                (b.busNumber && b.busNumber.toLowerCase().includes(q)) ||
+                (b.operatorName && b.operatorName.toLowerCase().includes(q)) ||
+                (b.sourceCity && b.sourceCity.toLowerCase().includes(q)) ||
+                (b.destinationCity && b.destinationCity.toLowerCase().includes(q))
+            );
+            renderBusesTable(filtered);
+        }
+
+        async function loadUsersTable() {
+            try {
+                const res = await fetch(`${API_BASE}/admin/users`);
+                allAdminUsers = await res.json();
+                renderUsersTable(allAdminUsers);
+            } catch (e) {
+                showToast('Failed to load registered users', 'error');
+            }
+        }
+
+        function renderUsersTable(list) {
+            const tbody = document.getElementById('adminUsersTbody');
+            if (!tbody) return;
+
+            tbody.innerHTML = list.map(u => {
+                const isAdmin = u.role === 'ADMIN';
+                const roleBadge = isAdmin
+                    ? `<span class="badge bg-danger rounded-pill px-3 py-1 fw-bold"><i class="fa-solid fa-shield-halved me-1"></i> ADMIN</span>`
+                    : `<span class="badge bg-primary rounded-pill px-3 py-1 fw-bold"><i class="fa-solid fa-user me-1"></i> PASSENGER</span>`;
+
+                const initial = u.fullName ? u.fullName.charAt(0).toUpperCase() : 'U';
+                const createdDate = u.createdAt ? formatDate(u.createdAt.split('T')[0]) : 'Recent';
+
+                return `
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="avatar-circle bg-primary text-white d-inline-flex justify-content-center align-items-center rounded-circle fw-bold" style="width:34px; height:34px; font-size:13px;">
+                                    ${initial}
+                                </span>
+                                <div>
+                                    <strong class="d-block text-main">${u.fullName}</strong>
+                                    <small class="text-muted">User ID: #${u.id}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="font-monospace">${u.email}</td>
+                        <td>${u.phone || 'N/A'}</td>
+                        <td>${roleBadge}</td>
+                        <td>${createdDate}</td>
+                        <td>
+                            <span class="badge ${u.totalBookings > 0 ? 'bg-success' : 'bg-light text-muted border'} rounded-pill px-3 py-1 fw-bold">
+                                ${u.totalBookings} Tickets
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <button class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="viewCustomerBookings('${u.fullName}')" title="Filter this customer's bookings">
+                                <i class="fa-solid fa-ticket me-1"></i> View Bookings
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function filterUsersTable(keyword) {
+            const q = keyword.trim().toLowerCase();
+            const filtered = allAdminUsers.filter(u =>
+                (u.fullName && u.fullName.toLowerCase().includes(q)) ||
+                (u.email && u.email.toLowerCase().includes(q)) ||
+                (u.phone && u.phone.toLowerCase().includes(q))
+            );
+            renderUsersTable(filtered);
+        }
+
+        function viewCustomerBookings(userName) {
+            const tabBtn = document.querySelector('[data-bs-target="#tabBookings"]');
+            if (tabBtn) bootstrap.Tab.getOrCreateInstance(tabBtn).show();
+            const searchInput = document.getElementById('bookingSearchInput');
+            if (searchInput) {
+                searchInput.value = userName;
+                filterBookingsTable(userName);
+            }
+            showToast(`Filtering bookings for ${userName}`, 'info');
         }
 
         async function toggleBusStatus(busId) {
@@ -641,9 +822,123 @@
                         </div>
                     </div>
                 `).join('');
+
+                if (karnatakaMap) {
+                    updateMapRoutes();
+                }
             } catch (e) {
                 showToast('Failed to load routes', 'error');
             }
+        }
+
+        function onMapTabSelected() {
+            setTimeout(() => {
+                initKarnatakaMap();
+                if (karnatakaMap) {
+                    karnatakaMap.invalidateSize();
+                    updateMapRoutes();
+                }
+            }, 100);
+        }
+
+        function initKarnatakaMap() {
+            if (karnatakaMap) return;
+            const mapContainer = document.getElementById('karnatakaRouteMap');
+            if (!mapContainer) return;
+
+            karnatakaMap = L.map('karnatakaRouteMap').setView([14.0, 76.0], 7);
+
+            // OpenStreetMap Tile Layer (100% Free & Open Source)
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 18,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(karnatakaMap);
+
+            mapRouteLayerGroup = L.layerGroup().addTo(karnatakaMap);
+            updateMapRoutes();
+        }
+
+        function resetMapCenter() {
+            if (karnatakaMap) {
+                karnatakaMap.setView([14.0, 76.0], 7);
+            }
+        }
+
+        function updateMapRoutes() {
+            if (!karnatakaMap || !mapRouteLayerGroup) return;
+            mapRouteLayerGroup.clearLayers();
+
+            // 1. Add City Hub Markers with Labels
+            for (const [cityName, coords] of Object.entries(CITY_COORDINATES)) {
+                const cityRoutes = allRoutes.filter(r => r.sourceCity === cityName || r.destinationCity === cityName);
+                const marker = L.circleMarker(coords, {
+                    radius: 7,
+                    fillColor: '#0071E3',
+                    color: '#FFFFFF',
+                    weight: 2,
+                    opacity: 1,
+                    fillOpacity: 0.95
+                });
+
+                marker.bindPopup(`
+                    <div style="font-family: inherit; font-size: 13px;">
+                        <strong style="color: #0071E3; font-size: 14px;">🚏 ${cityName} Bus Hub</strong><br>
+                        <span class="text-muted">Connecting Corridors: ${cityRoutes.length}</span>
+                    </div>
+                `);
+                mapRouteLayerGroup.addLayer(marker);
+
+                // Add nice floating label
+                const labelIcon = L.divIcon({
+                    className: 'map-city-label',
+                    html: `<span style="background: rgba(255,255,255,0.92); color: #0A0A0C; padding: 2px 7px; border-radius: 980px; font-size: 11px; font-weight: 700; border: 1px solid #D2D2D7; box-shadow: 0 1px 4px rgba(0,0,0,0.12); white-space: nowrap;">${cityName}</span>`,
+                    iconSize: [60, 20],
+                    iconAnchor: [30, -8]
+                });
+                mapRouteLayerGroup.addLayer(L.marker(coords, { icon: labelIcon, interactive: false }));
+            }
+
+            // 2. Add Route Corridors as Polylines
+            allRoutes.forEach((route, idx) => {
+                const start = CITY_COORDINATES[route.sourceCity];
+                const end = CITY_COORDINATES[route.destinationCity];
+                if (start && end) {
+                    const colors = ['#0071E3', '#FF6B35', '#10B981', '#9333EA', '#0284C7', '#E11D48'];
+                    const color = colors[idx % colors.length];
+
+                    const polyline = L.polyline([start, end], {
+                        color: color,
+                        weight: 4,
+                        opacity: 0.8,
+                        dashArray: route.active ? null : '6, 8'
+                    });
+
+                    const matchingBuses = allAdminBuses.filter(b => 
+                        (b.routeId === route.id) ||
+                        (b.sourceCity === route.sourceCity && b.destinationCity === route.destinationCity)
+                    );
+
+                    polyline.bindPopup(`
+                        <div style="font-family: inherit; font-size: 13px; min-width: 200px;">
+                            <strong style="font-size: 14px; color: ${color};">🛣️ ${route.sourceCity} ➔ ${route.destinationCity}</strong><br>
+                            <b>Distance:</b> ${route.distanceKm} km<br>
+                            <b>Est. Travel Time:</b> ~${route.estimatedDurationHours} hours<br>
+                            <b>Fleet Buses Assigned:</b> ${matchingBuses.length}<br>
+                            <hr class="my-1">
+                            ${matchingBuses.length > 0 ? matchingBuses.map(b => `<small class="d-block text-muted">• <b>${b.operatorName}</b> (${b.busNumber}) - ₹${b.dynamicFare || b.baseFare}</small>`).join('') : '<small class="text-muted">No buses assigned yet.</small>'}
+                        </div>
+                    `);
+
+                    polyline.on('mouseover', function () {
+                        this.setStyle({ weight: 7, opacity: 1 });
+                    });
+                    polyline.on('mouseout', function () {
+                        this.setStyle({ weight: 4, opacity: 0.8 });
+                    });
+
+                    mapRouteLayerGroup.addLayer(polyline);
+                }
+            });
         }
 
         function openAddBusModal() {
@@ -718,11 +1013,13 @@
                 });
 
                 if (res.ok) {
+                    sessionStorage.clear();
                     showToast('Bus and seats successfully created in fleet!', 'success');
                     bootstrap.Modal.getInstance(document.getElementById('addBusModal')).hide();
                     document.getElementById('addBusForm').reset();
                     loadDashboardStats();
                     loadBusesTable();
+                    if (karnatakaMap) updateMapRoutes();
                 } else {
                     const err = await res.json();
                     showToast(err.message || 'Failed to create bus', 'error');
@@ -742,9 +1039,11 @@
                     method: 'DELETE'
                 });
                 if (res.ok) {
+                    sessionStorage.clear();
                     showToast('Bus deleted successfully', 'success');
                     loadDashboardStats();
                     loadBusesTable();
+                    if (karnatakaMap) updateMapRoutes();
                 } else {
                     showToast('Failed to delete bus', 'error');
                 }

@@ -63,7 +63,7 @@ public class DataInitializer implements CommandLineRunner {
 
         userRepository.saveAll(List.of(admin, rahul, priya));
 
-        // 2. Create Popular Karnataka Routes
+        // 2. Create Popular Karnataka Routes (Real World Highway Network)
         Route r1 = new Route("Bengaluru", "Mysuru", 145.0, 2.5);
         Route r2 = new Route("Bengaluru", "Mangaluru", 350.0, 7.5);
         Route r3 = new Route("Bengaluru", "Hubballi", 410.0, 7.0);
@@ -72,8 +72,15 @@ public class DataInitializer implements CommandLineRunner {
         Route r6 = new Route("Bengaluru", "Davanagere", 260.0, 4.5);
         Route r7 = new Route("Hubballi", "Bengaluru", 410.0, 7.0);
         Route r8 = new Route("Mangaluru", "Bengaluru", 350.0, 7.5);
+        Route r9 = new Route("Bengaluru", "Shivamogga", 300.0, 5.5);
+        Route r10 = new Route("Shivamogga", "Bengaluru", 300.0, 5.5);
+        Route r11 = new Route("Bengaluru", "Gokarna", 490.0, 8.5);
+        Route r12 = new Route("Bengaluru", "Kalaburagi", 570.0, 9.5);
+        Route r13 = new Route("Bengaluru", "Chikkamagaluru", 245.0, 4.5);
+        Route r14 = new Route("Mangaluru", "Udupi", 55.0, 1.2);
+        Route r15 = new Route("Mysuru", "Bengaluru", 145.0, 2.5);
 
-        routeRepository.saveAll(List.of(r1, r2, r3, r4, r5, r6, r7, r8));
+        routeRepository.saveAll(List.of(r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15));
 
         // 3. Create Specialized Buses using OOPS Subclasses (Karnataka Parody Edition)
         List<Bus> buses = new ArrayList<>();
@@ -133,6 +140,48 @@ public class DataInitializer implements CommandLineRunner {
                 "Clean Blankets, Water Bottle, GPS, Smooth Highway Drive");
         b8.setRating(4.7);
         buses.add(b8);
+
+        // Bus 9: Jog Falls Sleeper Express (AC Sleeper on Bengaluru - Shivamogga)
+        SleeperBus b9 = new SleeperBus("KA-14-FA-5522", "Jog Falls Multi-Axle Sleeper", BusType.AC_SLEEPER, 28,
+                650.00, LocalTime.of(22, 30), LocalTime.of(4, 0), r9,
+                "AC, Clean Linens, USB Fast Charger, Direct NH-69 Route");
+        b9.setRating(4.8);
+        buses.add(b9);
+
+        // Bus 10: Om Beach Sunset Cruise (AC Sleeper on Bengaluru - Gokarna)
+        SleeperBus b10 = new SleeperBus("KA-30-FA-7711", "Gokarna Beachliner Sleeper", BusType.AC_SLEEPER, 28,
+                920.00, LocalTime.of(21, 0), LocalTime.of(6, 30), r11,
+                "Sleeper Berths, Reading Lamp, Mineral Water, Coastal Air Ride");
+        b10.setRating(4.9);
+        buses.add(b10);
+
+        // Bus 11: Kalyana Karnataka Superfast (AC Seater on Bengaluru - Kalaburagi)
+        ACBus b11 = new ACBus("KA-32-FA-8844", "Kalyana KA Superfast AC", BusType.AC_SEATER, 32,
+                880.00, LocalTime.of(19, 30), LocalTime.of(5, 0), r12,
+                "Air Conditioned, Pushback Seats, NH-50 Highway Drive");
+        b11.setRating(4.6);
+        buses.add(b11);
+
+        // Bus 12: Coffee Hills Express (AC Seater on Bengaluru - Chikkamagaluru)
+        ACBus b12 = new ACBus("KA-18-FA-1234", "Coffee Hills Highway Express", BusType.AC_SEATER, 32,
+                480.00, LocalTime.of(7, 30), LocalTime.of(12, 0), r13,
+                "Chilled AC, Scenic Hassan Route, Fresh Coffee Stop");
+        b12.setRating(4.7);
+        buses.add(b12);
+
+        // Bus 13: Coastal Highway Shuttle (Non-AC Seater on Mangaluru - Udupi)
+        NonACBus b13 = new NonACBus("KA-20-FA-9955", "Coastal Flyover Rapid", BusType.NON_AC_SEATER, 36,
+                95.00, LocalTime.of(9, 0), LocalTime.of(10, 15), r14,
+                "Quick Coastal Hop, NH-66 Four-Lane Speed, Clean Seats");
+        b13.setRating(4.4);
+        buses.add(b13);
+
+        // Bus 14: Mysuru Expressway Bullet (AC Seater on Mysuru - Bengaluru)
+        ACBus b14 = new ACBus("KA-09-FA-6677", "Mysuru Expressway Bullet", BusType.AC_SEATER, 32,
+                320.00, LocalTime.of(16, 0), LocalTime.of(18, 30), r15,
+                "NH-275 10-Lane Expressway, Pushback Seats, Ultra Punctual");
+        b14.setRating(4.9);
+        buses.add(b14);
 
         busRepository.saveAll(buses);
 

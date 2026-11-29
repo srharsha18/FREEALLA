@@ -25,8 +25,17 @@ public class BusDTO {
     private String sourceCity;
     private String destinationCity;
     private double distanceKm;
+    private boolean active = true;
 
     public BusDTO() {
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
     public Long getId() {

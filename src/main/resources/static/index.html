@@ -548,7 +548,31 @@
                 dateInput.value = tomorrow.toISOString().split('T')[0];
                 dateInput.min = new Date().toISOString().split('T')[0];
             }
+            loadDynamicCityDatalists();
         });
+
+        async function loadDynamicCityDatalists() {
+            try {
+                const res = await fetch('/api/routes');
+                if (res.ok) {
+                    const routes = await res.json();
+                    const fromSet = new Set();
+                    const toSet = new Set();
+                    routes.forEach(r => {
+                        if (r.sourceCity) fromSet.add(r.sourceCity);
+                        if (r.destinationCity) toSet.add(r.destinationCity);
+                    });
+                    const fromList = document.getElementById('fromCityList');
+                    const toList = document.getElementById('toCityList');
+                    if (fromList && fromSet.size > 0) {
+                        fromList.innerHTML = Array.from(fromSet).map(c => `<option value="${c}">`).join('');
+                    }
+                    if (toList && toSet.size > 0) {
+                        toList.innerHTML = Array.from(toSet).map(c => `<option value="${c}">`).join('');
+                    }
+                }
+            } catch(e) {}
+        }
 
         function swapCities() {
             const from = document.getElementById('searchFrom');

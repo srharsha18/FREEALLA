@@ -25,13 +25,36 @@ public class BusService {
         this.seatRepository = seatRepository;
     }
 
+    private String normalizeCityName(String city) {
+        if (city == null) return "";
+        String c = city.trim();
+        String lower = c.toLowerCase();
+        if (lower.equals("bangalore") || lower.equals("bengaluru")) return "Bengaluru";
+        if (lower.equals("mysore") || lower.equals("mysuru")) return "Mysuru";
+        if (lower.equals("mangalore") || lower.equals("mangaluru")) return "Mangaluru";
+        if (lower.equals("hubli") || lower.equals("hubballi")) return "Hubballi";
+        if (lower.equals("belgaum") || lower.equals("belagavi")) return "Belagavi";
+        if (lower.equals("shimoga") || lower.equals("shivamogga")) return "Shivamogga";
+        if (lower.equals("gulbarga") || lower.equals("kalaburagi")) return "Kalaburagi";
+        return c;
+    }
+
     public List<BusDTO> searchBuses(String fromCity, String toCity, LocalDate date,
                                     String busTypeFilter, Double maxPrice, Boolean acOnly) {
         List<Bus> buses;
 
         if (fromCity != null && !fromCity.trim().isEmpty() &&
             toCity != null && !toCity.trim().isEmpty()) {
-            buses = busRepository.searchBusesByCities(fromCity.trim(), toCity.trim());
+            String normFrom = normalizeCityName(fromCity);
+            String normTo = normalizeCityName(toCity);
+            buses = busRepository.searchBusesByCities(normFrom, normTo);
+            if (buses.isEmpty() && (!normFrom.equalsIgnoreCase(fromCity.trim()) || !normTo.equalsIgnoreCase(toCity.trim()))) {
+                buses = busRepository.searchBusesByCities(fromCity.trim(), toCity.trim());
+            }
+        } else if (fromCity != null && !fromCity.trim().isEmpty()) {
+            buses = busRepository.searchBusesBySingleCity(normalizeCityName(fromCity));
+        } else if (toCity != null && !toCity.trim().isEmpty()) {
+            buses = busRepository.searchBusesBySingleCity(normalizeCityName(toCity));
         } else {
             buses = busRepository.findByActiveTrue();
         }
@@ -86,6 +109,7 @@ public class BusService {
         dto.setArrivalTime(bus.getArrivalTime());
         dto.setRating(bus.getRating());
         dto.setAmenities(bus.getAmenitiesList());
+        dto.setActive(bus.isActive());
 
         if (bus.getRoute() != null) {
             dto.setRouteId(bus.getRoute().getId());

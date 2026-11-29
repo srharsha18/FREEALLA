@@ -3,6 +3,7 @@ package com.busora.controller;
 import com.busora.dto.AdminDashboardStatsDTO;
 import com.busora.dto.BookingResponseDTO;
 import com.busora.dto.BusDTO;
+import com.busora.dto.UserDTO;
 import com.busora.model.Bus;
 import com.busora.service.AdminService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -59,5 +60,15 @@ public class AdminController {
     @GetMapping("/bookings")
     public ResponseEntity<List<BookingResponseDTO>> getAllBookings() {
         return ResponseEntity.ok(adminService.getAllBookings());
+    }
+
+    @GetMapping("/buses")
+    public ResponseEntity<List<BusDTO>> getAllBuses() {
+        return ResponseEntity.ok(adminService.getAllBuses());
+    }
+
+    @GetMapping("/users")
+    public ResponseEntity<List<UserDTO>> getAllUsers() {
+        return ResponseEntity.ok(adminService.getAllUsers());
     }
 }

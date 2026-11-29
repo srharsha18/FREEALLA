@@ -3,6 +3,7 @@ package com.busora.service;
 import com.busora.dto.AdminDashboardStatsDTO;
 import com.busora.dto.BookingResponseDTO;
 import com.busora.dto.BusDTO;
+import com.busora.dto.UserDTO;
 import com.busora.exception.ResourceNotFoundException;
 import com.busora.model.*;
 import com.busora.repository.*;
@@ -23,6 +24,7 @@ public class AdminService {
     private final BookingRepository bookingRepository;
     private final SeatRepository seatRepository;
     private final BookingService bookingService;
+    private final BusService busService;
 
     @Autowired
     public AdminService(UserRepository userRepository,
@@ -30,13 +32,15 @@ public class AdminService {
                         RouteRepository routeRepository,
                         BookingRepository bookingRepository,
                         SeatRepository seatRepository,
-                        BookingService bookingService) {
+                        BookingService bookingService,
+                        BusService busService) {
         this.userRepository = userRepository;
         this.busRepository = busRepository;
         this.routeRepository = routeRepository;
         this.bookingRepository = bookingRepository;
         this.seatRepository = seatRepository;
         this.bookingService = bookingService;
+        this.busService = busService;
     }
 
     public AdminDashboardStatsDTO getDashboardStats() {
@@ -152,6 +156,26 @@ public class AdminService {
     public List<BookingResponseDTO> getAllBookings() {
         return bookingRepository.findAllByOrderByBookingDateDesc().stream()
             .map(bookingService::convertToResponseDTO)
+            .collect(Collectors.toList());
+    }
+
+    public List<BusDTO> getAllBuses() {
+        return busRepository.findAll().stream()
+            .map(busService::convertToDTO)
+            .collect(Collectors.toList());
+    }
+
+    public List<UserDTO> getAllUsers() {
+        return userRepository.findAll().stream()
+            .map(u -> new UserDTO(
+                u.getId(),
+                u.getFullName(),
+                u.getEmail(),
+                u.getPhone(),
+                u.getRole(),
+                u.getCreatedAt(),
+                u.getBookings() != null ? u.getBookings().size() : 0
+            ))
             .collect(Collectors.toList());
     }
 }
