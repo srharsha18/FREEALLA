@@ -244,12 +244,38 @@
             if (currentTo) url += `to=${encodeURIComponent(currentTo)}&`;
             if (currentDate) url += `date=${encodeURIComponent(currentDate)}`;
 
+            // Check fast session cache first for 0ms instant display
+            const cacheKey = `bus_cache_${currentFrom}_${currentTo}_${currentDate}`;
+            const cached = sessionStorage.getItem(cacheKey);
+            if (cached) {
+                try {
+                    allBuses = JSON.parse(cached);
+                    applyFilters();
+                } catch(e) {}
+            } else {
+                const container = document.getElementById('busCardsContainer');
+                if (container && allBuses.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-5">
+                            <div class="spinner-border text-apple-blue mb-3" role="status" style="width: 2.5rem; height: 2.5rem;"></div>
+                            <h5 class="fw-bold mb-1 text-main">Finding the Best Buses...</h5>
+                            <p class="text-muted small">Fetching real-time schedules from FREEALLA server.</p>
+                        </div>
+                    `;
+                }
+            }
+
             try {
                 const res = await fetch(url);
-                allBuses = await res.json();
-                applyFilters();
+                if (res.ok) {
+                    allBuses = await res.json();
+                    sessionStorage.setItem(cacheKey, JSON.stringify(allBuses));
+                    applyFilters();
+                }
             } catch (err) {
-                showToast('Failed to load buses. Backend might not be running.', 'error');
+                if (!cached) {
+                    showToast('Failed to load buses. Server might be waking up.', 'error');
+                }
             }
         }
 

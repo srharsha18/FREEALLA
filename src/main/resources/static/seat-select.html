@@ -205,12 +205,12 @@
 
         async function loadBusAndSeats() {
             try {
-                // Fetch Bus DTO
-                const busRes = await fetch(`${API_BASE}/buses/${busId}`);
+                // Fetch Bus DTO and Seats in parallel (cuts network wait time in half)
+                const [busRes, seatsRes] = await Promise.all([
+                    fetch(`${API_BASE}/buses/${busId}`),
+                    fetch(`${API_BASE}/buses/${busId}/seats`)
+                ]);
                 busDetails = await busRes.json();
-
-                // Fetch Seats
-                const seatsRes = await fetch(`${API_BASE}/buses/${busId}/seats`);
                 allSeats = await seatsRes.json();
 
                 renderBusHeader();

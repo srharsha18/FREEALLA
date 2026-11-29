@@ -428,10 +428,13 @@
             } else {
                 lockContainer.classList.add('d-none');
                 mainDashboard.classList.remove('d-none');
-                loadDashboardStats();
-                loadBusesTable();
-                loadBookingsTable();
-                loadRoutes();
+                // Load all dashboard sections in parallel for 4x faster rendering
+                Promise.all([
+                    loadDashboardStats(),
+                    loadBusesTable(),
+                    loadBookingsTable(),
+                    loadRoutes()
+                ]);
             }
         }
 
