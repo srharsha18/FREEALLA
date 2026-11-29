@@ -153,16 +153,20 @@ public class Bus {
     // =========================================================================
 
     public int getAvailableSeatsCount() {
-        if (seats == null || seats.isEmpty()) {
+        try {
+            if (seats == null || seats.isEmpty()) {
+                return totalSeats;
+            }
+            int available = 0;
+            for (Seat s : seats) {
+                if (!s.isBooked()) {
+                    available++;
+                }
+            }
+            return available;
+        } catch (Exception e) {
             return totalSeats;
         }
-        int available = 0;
-        for (Seat s : seats) {
-            if (!s.isBooked()) {
-                available++;
-            }
-        }
-        return available;
     }
 
     public List<String> getAmenitiesList() {

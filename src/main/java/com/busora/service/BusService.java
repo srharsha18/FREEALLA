@@ -13,7 +13,10 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.springframework.transaction.annotation.Transactional;
+
 @Service
+@Transactional(readOnly = true)
 public class BusService {
 
     private final BusRepository busRepository;
@@ -102,7 +105,14 @@ public class BusService {
         dto.setCategoryBadge(bus.getCategoryBadge());
         dto.setComfortLevel(bus.getComfortLevel());
         dto.setTotalSeats(bus.getTotalSeats());
-        dto.setAvailableSeats(bus.getAvailableSeatsCount());
+        int availableSeats = bus.getTotalSeats();
+        try {
+            int unbooked = seatRepository.countByBusIdAndBookedFalse(bus.getId());
+            availableSeats = (unbooked > 0) ? unbooked : bus.getAvailableSeatsCount();
+        } catch (Exception e) {
+            availableSeats = bus.getTotalSeats();
+        }
+        dto.setAvailableSeats(availableSeats);
         dto.setBaseFare(bus.getBaseFare());
         dto.setDynamicFare(bus.calculateDynamicFare(1));
         dto.setDepartureTime(bus.getDepartureTime());

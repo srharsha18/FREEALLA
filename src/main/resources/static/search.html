@@ -277,29 +277,33 @@
         }
 
         function renderSearchRouteMap() {
-            if (!searchMap || !searchMapLayer) return;
-            searchMapLayer.clearLayers();
+            try {
+                if (!searchMap || !searchMapLayer) return;
+                searchMapLayer.clearLayers();
 
-            const fromCoord = CITY_COORDINATES[currentFrom];
-            const toCoord = CITY_COORDINATES[currentTo];
+                const fromCoord = CITY_COORDINATES[currentFrom];
+                const toCoord = CITY_COORDINATES[currentTo];
 
-            if (fromCoord && toCoord) {
-                const fromMarker = L.circleMarker(fromCoord, { radius: 8, fillColor: '#0071E3', color: '#FFF', weight: 2, fillOpacity: 1 }).bindPopup(`<b>Origin: ${currentFrom}</b>`);
-                const toMarker = L.circleMarker(toCoord, { radius: 8, fillColor: '#FF6B35', color: '#FFF', weight: 2, fillOpacity: 1 }).bindPopup(`<b>Destination: ${currentTo}</b>`);
-                searchMapLayer.addLayer(fromMarker);
-                searchMapLayer.addLayer(toMarker);
+                if (fromCoord && toCoord) {
+                    const fromMarker = L.circleMarker(fromCoord, { radius: 8, fillColor: '#0071E3', color: '#FFF', weight: 2, fillOpacity: 1 }).bindPopup(`<b>Origin: ${currentFrom}</b>`);
+                    const toMarker = L.circleMarker(toCoord, { radius: 8, fillColor: '#FF6B35', color: '#FFF', weight: 2, fillOpacity: 1 }).bindPopup(`<b>Destination: ${currentTo}</b>`);
+                    searchMapLayer.addLayer(fromMarker);
+                    searchMapLayer.addLayer(toMarker);
 
-                const line = L.polyline([fromCoord, toCoord], { color: '#0071E3', weight: 5, opacity: 0.85 });
-                line.bindPopup(`<b>🛣️ ${currentFrom} ➔ ${currentTo}</b><br>Available Buses: ${filteredBuses.length}`);
-                searchMapLayer.addLayer(line);
+                    const line = L.polyline([fromCoord, toCoord], { color: '#0071E3', weight: 5, opacity: 0.85 });
+                    line.bindPopup(`<b>🛣️ ${currentFrom} ➔ ${currentTo}</b><br>Available Buses: ${filteredBuses.length}`);
+                    searchMapLayer.addLayer(line);
 
-                searchMap.fitBounds(L.latLngBounds([fromCoord, toCoord]), { padding: [40, 40] });
-            } else {
-                for (const [city, coord] of Object.entries(CITY_COORDINATES)) {
-                    const m = L.circleMarker(coord, { radius: 6, fillColor: '#0071E3', color: '#FFF', weight: 2, fillOpacity: 0.9 }).bindPopup(`<b>🚏 ${city}</b>`);
-                    searchMapLayer.addLayer(m);
+                    searchMap.fitBounds(L.latLngBounds([fromCoord, toCoord]), { padding: [40, 40] });
+                } else {
+                    for (const [city, coord] of Object.entries(CITY_COORDINATES)) {
+                        const m = L.circleMarker(coord, { radius: 6, fillColor: '#0071E3', color: '#FFF', weight: 2, fillOpacity: 0.9 }).bindPopup(`<b>🚏 ${city}</b>`);
+                        searchMapLayer.addLayer(m);
+                    }
+                    searchMap.setView([14.0, 76.0], 7);
                 }
-                searchMap.setView([14.0, 76.0], 7);
+            } catch (mapErr) {
+                console.warn('Map rendering handled gracefully:', mapErr);
             }
         }
 
@@ -342,37 +346,54 @@
             if (currentTo) url += `to=${encodeURIComponent(currentTo)}&`;
             if (currentDate) url += `date=${encodeURIComponent(currentDate)}`;
 
-            // Check fast session cache first for 0ms instant display
-            const cacheKey = `bus_cache_${currentFrom}_${currentTo}_${currentDate}`;
-            const cached = sessionStorage.getItem(cacheKey);
-            if (cached) {
-                try {
-                    allBuses = JSON.parse(cached);
-                    applyFilters();
-                } catch(e) {}
-            } else {
-                const container = document.getElementById('busCardsContainer');
-                if (container && allBuses.length === 0) {
-                    container.innerHTML = `
-                        <div class="text-center py-5">
-                            <div class="spinner-border text-apple-blue mb-3" role="status" style="width: 2.5rem; height: 2.5rem;"></div>
-                            <h5 class="fw-bold mb-1 text-main">Finding the Best Buses...</h5>
-                            <p class="text-muted small">Fetching real-time schedules from FREEALLA server.</p>
-                        </div>
-                    `;
-                }
+            const container = document.getElementById('busCardsContainer');
+            const noBuses = document.getElementById('noBusesCard');
+            if (noBuses) noBuses.classList.add('d-none');
+
+            // Show friendly loader only if container is currently empty
+            if (container && (!allBuses || allBuses.length === 0)) {
+                container.innerHTML = `
+                    <div class="text-center py-5">
+                        <div class="spinner-border text-primary mb-3" role="status" style="width: 2.5rem; height: 2.5rem; color: #0071E3 !important;"></div>
+                        <h5 class="fw-bold mb-1 text-main">Finding the Best Buses...</h5>
+                        <p class="text-muted small">Fetching real-time schedules from FREEALLA server.</p>
+                    </div>
+                `;
             }
 
             try {
-                const res = await fetch(url);
+                let res = await fetch(url);
                 if (res.ok) {
                     allBuses = await res.json();
-                    sessionStorage.setItem(cacheKey, JSON.stringify(allBuses));
-                    applyFilters();
+                } else {
+                    // Fallback to fetch all active buses if specific query fails
+                    let fallbackRes = await fetch(`${API_BASE}/buses/search`);
+                    if (fallbackRes.ok) {
+                        allBuses = await fallbackRes.json();
+                    } else {
+                        throw new Error(`Server returned status ${res.status}`);
+                    }
                 }
+
+                applyFilters();
             } catch (err) {
-                if (!cached) {
-                    showToast('Failed to load buses. Server might be waking up.', 'error');
+                console.error("Load buses error:", err);
+                if (container) {
+                    container.innerHTML = `
+                        <div class="card p-5 text-center border-0 rounded-4 shadow-sm bg-card">
+                            <i class="fa-solid fa-triangle-exclamation fa-3x text-warning mb-3"></i>
+                            <h5 class="fw-bold text-main">Unable to Connect to Bus Schedule Server</h5>
+                            <p class="text-muted small max-w-md mx-auto mb-4">Please make sure the Spring Boot server is running on <code>http://localhost:8080</code>.</p>
+                            <div class="d-flex justify-content-center gap-2">
+                                <button class="btn btn-primary rounded-pill px-4 fw-bold" onclick="loadBuses()">
+                                    <i class="fa-solid fa-rotate-right me-1"></i> Retry
+                                </button>
+                                <button class="btn btn-outline-secondary rounded-pill px-4" onclick="resetSearchToPopular()">
+                                    View All Fleet Buses
+                                </button>
+                            </div>
+                        </div>
+                    `;
                 }
             }
         }

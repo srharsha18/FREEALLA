@@ -13,15 +13,17 @@ public interface BusRepository extends JpaRepository<Bus, Long> {
 
     List<Bus> findByRouteIdAndActiveTrue(Long routeId);
 
-    @Query("SELECT b FROM Bus b WHERE b.active = true AND " +
-           "(LOWER(TRIM(b.route.sourceCity)) = LOWER(TRIM(:source)) OR LOWER(b.route.sourceCity) LIKE LOWER(CONCAT('%', :source, '%'))) AND " +
-           "(LOWER(TRIM(b.route.destinationCity)) = LOWER(TRIM(:destination)) OR LOWER(b.route.destinationCity) LIKE LOWER(CONCAT('%', :destination, '%')))")
+    @Query("SELECT b FROM Bus b LEFT JOIN FETCH b.route r WHERE b.active = true AND " +
+           "(LOWER(TRIM(r.sourceCity)) = LOWER(TRIM(:source)) OR LOWER(r.sourceCity) LIKE LOWER(CONCAT('%', :source, '%'))) AND " +
+           "(LOWER(TRIM(r.destinationCity)) = LOWER(TRIM(:destination)) OR LOWER(r.destinationCity) LIKE LOWER(CONCAT('%', :destination, '%')))")
     List<Bus> searchBusesByCities(@Param("source") String source, @Param("destination") String destination);
 
-    @Query("SELECT b FROM Bus b WHERE b.active = true AND " +
-           "(LOWER(TRIM(b.route.sourceCity)) = LOWER(TRIM(:city)) OR LOWER(TRIM(b.route.destinationCity)) = LOWER(TRIM(:city)))")
+    @Query("SELECT b FROM Bus b LEFT JOIN FETCH b.route r WHERE b.active = true AND " +
+           "(LOWER(TRIM(r.sourceCity)) = LOWER(TRIM(:city)) OR LOWER(TRIM(r.destinationCity)) = LOWER(TRIM(:city)) OR " +
+           "LOWER(r.sourceCity) LIKE LOWER(CONCAT('%', :city, '%')) OR LOWER(r.destinationCity) LIKE LOWER(CONCAT('%', :city, '%')))")
     List<Bus> searchBusesBySingleCity(@Param("city") String city);
 
+    @Query("SELECT b FROM Bus b LEFT JOIN FETCH b.route r WHERE b.active = true")
     List<Bus> findByActiveTrue();
 
     boolean existsByBusNumber(String busNumber);

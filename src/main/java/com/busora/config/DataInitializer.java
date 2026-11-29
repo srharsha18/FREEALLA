@@ -49,8 +49,8 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) {
-        if (userRepository.count() > 0) {
-            log.info("FREEALLA database already initialized with {} users. Skipping seed.", userRepository.count());
+        if (userRepository.count() > 0 && busRepository.count() > 0) {
+            log.info("FREEALLA database already initialized with {} users and {} buses. Skipping seed.", userRepository.count(), busRepository.count());
             return;
         }
 
